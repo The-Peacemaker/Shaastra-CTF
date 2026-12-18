@@ -1,0 +1,6 @@
+[+] banner: b'Enter input: '
+[+] leak response: b'0x5d4c210d220c\nEnter input again: '
+[+] leaked return address: 0x5d4c210d220c
+[+] PIE base: 0x5d4c210d1000
+[+] p() = 0x5d4c210d2169, ret = 0x5d4c210d201a
+[+] final output: b''

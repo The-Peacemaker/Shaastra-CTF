@@ -1,0 +1,16 @@
+[package]
+name = "lsm-kv"
+version = "0.2.0"
+edition = "2021"
+description = "Embedded LSM-tree key-value store"
+license = "MIT"
+
+[dependencies]
+crc32fast = "1"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "kv"
+harness = false

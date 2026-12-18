@@ -1,0 +1,894 @@
+{
+ "nodes": {
+  "0,0": {
+   "exits": 1,
+   "dirs": {
+    "w": "wall",
+    "s": "wall",
+    "a": "wall",
+    "d": "open"
+   }
+  },
+  "1,0": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "2,0": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "open"
+   }
+  },
+  "2,1": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open"
+   }
+  },
+  "2,2": {
+   "exits": 3,
+   "dirs": {
+    "w": "open",
+    "s": "open"
+   }
+  },
+  "2,3": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open"
+   }
+  },
+  "2,4": {
+   "exits": 3,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "open"
+   }
+  },
+  "2,5": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "2,6": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "wall",
+    "a": "open",
+    "d": "wall"
+   }
+  },
+  "1,6": {
+   "exits": 2,
+   "dirs": {
+    "d": "open",
+    "w": "wall",
+    "s": "wall",
+    "a": "open"
+   }
+  },
+  "0,6": {
+   "exits": 3,
+   "dirs": {
+    "d": "open",
+    "w": "open",
+    "s": "open",
+    "a": "wall"
+   }
+  },
+  "0,5": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "0,4": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "0,3": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "trap",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "0,7": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "0,8": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "0,9": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "0,10": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "wall",
+    "a": "wall",
+    "d": "open"
+   }
+  },
+  "1,10": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "2,10": {
+   "exits": 4,
+   "dirs": {
+    "a": "open",
+    "w": "open",
+    "s": "open",
+    "d": "open"
+   }
+  },
+  "2,9": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "2,8": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "wall",
+    "a": "wall",
+    "d": "open"
+   }
+  },
+  "3,8": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "4,8": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "open",
+    "s": "wall",
+    "d": "wall"
+   }
+  },
+  "4,7": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "trap",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "2,11": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "2,12": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "wall",
+    "a": "open",
+    "d": "wall"
+   }
+  },
+  "1,12": {
+   "exits": 2,
+   "dirs": {
+    "d": "open",
+    "w": "wall",
+    "s": "wall",
+    "a": "trap"
+   }
+  },
+  "3,10": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "4,10": {
+   "exits": 3,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "open",
+    "d": "open"
+   }
+  },
+  "4,11": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "4,12": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "wall",
+    "a": "wall",
+    "d": "open"
+   }
+  },
+  "5,12": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "6,12": {
+   "exits": 1,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "wall"
+   }
+  },
+  "5,10": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "6,10": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "7,10": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "8,10": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "open",
+    "d": "wall"
+   }
+  },
+  "8,11": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "8,12": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "wall",
+    "a": "wall",
+    "d": "open"
+   }
+  },
+  "9,12": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "10,12": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "open",
+    "s": "wall",
+    "d": "wall"
+   }
+  },
+  "10,11": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "10,10": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "10,9": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "trap",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "3,4": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "4,4": {
+   "exits": 3,
+   "dirs": {
+    "a": "open",
+    "w": "open",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "4,3": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "4,2": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "4,1": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "4,0": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "wall",
+    "a": "wall",
+    "d": "open"
+   }
+  },
+  "5,0": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "6,0": {
+   "exits": 3,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "open",
+    "d": "trap"
+   }
+  },
+  "6,1": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "6,2": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "wall",
+    "a": "wall",
+    "d": "open"
+   }
+  },
+  "7,2": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "8,2": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "open",
+    "s": "wall",
+    "d": "wall"
+   }
+  },
+  "8,1": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "8,0": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "wall",
+    "a": "trap",
+    "d": "wall"
+   }
+  },
+  "5,4": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "6,4": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "7,4": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "8,4": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "open"
+   }
+  },
+  "8,5": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open"
+   }
+  },
+  "8,6": {
+   "exits": 3,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "open"
+   }
+  },
+  "8,7": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "8,8": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "wall",
+    "a": "open",
+    "d": "wall"
+   }
+  },
+  "7,8": {
+   "exits": 2,
+   "dirs": {
+    "d": "open",
+    "w": "wall",
+    "s": "wall",
+    "a": "open"
+   }
+  },
+  "6,8": {
+   "exits": 2,
+   "dirs": {
+    "d": "open",
+    "w": "open",
+    "s": "wall",
+    "a": "wall"
+   }
+  },
+  "6,7": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "6,6": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "wall",
+    "a": "open",
+    "d": "wall"
+   }
+  },
+  "5,6": {
+   "exits": 2,
+   "dirs": {
+    "d": "open",
+    "w": "wall",
+    "s": "wall",
+    "a": "trap"
+   }
+  },
+  "9,6": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "10,6": {
+   "exits": 3,
+   "dirs": {
+    "a": "open",
+    "w": "open",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "10,5": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "10,4": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "10,3": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "10,2": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "10,1": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "10,0": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "wall",
+    "a": "wall",
+    "d": "open"
+   }
+  },
+  "11,0": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "12,0": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "open",
+    "d": "wall"
+   }
+  },
+  "12,1": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "12,2": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "12,3": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "trap",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "11,6": {
+   "exits": 2,
+   "dirs": {
+    "a": "open",
+    "w": "wall",
+    "s": "wall",
+    "d": "open"
+   }
+  },
+  "12,6": {
+   "exits": 3,
+   "dirs": {
+    "a": "open",
+    "w": "open",
+    "s": "open"
+   }
+  },
+  "12,5": {
+   "exits": 2,
+   "dirs": {
+    "s": "open",
+    "w": "trap",
+    "a": "wall",
+    "d": "wall"
+   }
+  },
+  "12,7": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open"
+   }
+  },
+  "12,8": {
+   "exits": 3,
+   "dirs": {
+    "w": "open",
+    "s": "open"
+   }
+  },
+  "12,9": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open"
+   }
+  },
+  "12,10": {
+   "exits": 2,
+   "dirs": {
+    "w": "open",
+    "s": "open"
+   }
+  },
+  "12,11": {
+   "exits": 2,
+   "dirs": {
+    "w": "open"
+   }
+  }
+ },
+ "traps": [
+  [
+   [
+    0,
+    3
+   ],
+   "w",
+   "You're trapped!\n"
+  ],
+  [
+   [
+    4,
+    7
+   ],
+   "w",
+   "You're trapped!\n"
+  ],
+  [
+   [
+    1,
+    12
+   ],
+   "a",
+   "You're trapped!\n"
+  ],
+  [
+   [
+    10,
+    9
+   ],
+   "w",
+   "You're trapped!\n"
+  ],
+  [
+   [
+    8,
+    0
+   ],
+   "a",
+   "You're trapped!\n"
+  ],
+  [
+   [
+    6,
+    0
+   ],
+   "d",
+   "You're trapped!\n"
+  ],
+  [
+   [
+    5,
+    6
+   ],
+   "a",
+   "You're trapped!\n"
+  ],
+  [
+   [
+    12,
+    3
+   ],
+   "s",
+   "You're trapped!\n"
+  ],
+  [
+   [
+    12,
+    5
+   ],
+   "w",
+   "You're trapped!\n"
+  ]
+ ],
+ "path": "ddssssddddddssddddsssss"
+}

