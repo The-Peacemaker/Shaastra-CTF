@@ -1,0 +1,14 @@
+# Local scratch / pre-built helpers - never pushed
+scratch/
+tmp/
+
+# Python / editors / OS
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

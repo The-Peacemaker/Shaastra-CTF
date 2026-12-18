@@ -1,0 +1,26 @@
+#!/bin/sh
+# Refuse to push to a PUBLIC Shaastra-CTF repo while the event is running.
+# CTF rule: a public repo containing flags before the event ends = disqualification.
+# The guard is active while the tracked marker .ctf-event-active exists.
+# Finalising: run `python scripts/finalize.py --yes` (removes marker, pushes, then goes public).
+
+REPO="The-Peacemaker/Shaastra-CTF"
+REMOTE_URL="$(git remote get-url origin 2>/dev/null || true)"
+
+case "$REMOTE_URL" in
+  *The-Peacemaker/Shaastra-CTF*) ;;
+  *) exit 0 ;;
+esac
+
+[ -f ".ctf-event-active" ] || exit 0
+
+if command -v gh >/dev/null 2>&1; then
+  VIS="$(gh repo view "$REPO" --json isPrivate --jq '.isPrivate' 2>/dev/null)"
+  if [ "$VIS" != "true" ]; then
+    echo "BLOCKED: $REPO is not private right now (isPrivate='$VIS')." >&2
+    echo "Pushing flags/solves to a public repo during the event can disqualify the team." >&2
+    echo "Make the repo private again, or if the event is over run: python scripts/finalize.py --yes" >&2
+    exit 1
+  fi
+fi
+exit 0
